@@ -2,7 +2,8 @@
     <main class="flex flex-col h-full" v-if="auth.user.memberId && memberData.member">
         <!-- Avatar section-->
         <section class="flex flex-col items-center gap-3 p-7">
-            <img :src="memberData.member.profile_id_url"
+            <img 
+                :src="memberData.member.profile_id_url ? memberData.member.profile_id_url : 'https://static.vecteezy.com/system/resources/thumbnails/020/765/399/small_2x/default-profile-account-unknown-icon-black-silhouette-free-vector.jpg'"
                 class="h-50 w-50 rounded-full object-cover border border-columbia" alt="user profile image">
 
             <div class="flex flex-col items-center">

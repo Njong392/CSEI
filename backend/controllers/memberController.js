@@ -390,7 +390,7 @@ exports.getMemberTransaction = async (req, res) => {
 
 exports.generateAccountStatement = async (req, res) => {
   const { memberId } = req.user; // From JWT token
-  const { startDate, endDate } = req.query; // Optional date range
+  const { startDate, endDate } = req.query; //optional date filter: #todo
 
   try {
     // Get member details
@@ -436,7 +436,7 @@ exports.generateAccountStatement = async (req, res) => {
           WHERE member_id = @member_id
       `;
 
-    // Add date filter if provided
+    // Date filter
     if (startDate && endDate) {
       transactionQuery += ` AND [Posting Date] BETWEEN '${startDate}' AND '${endDate}'`;
     }
