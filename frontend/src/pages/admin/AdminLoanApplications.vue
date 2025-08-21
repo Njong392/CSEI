@@ -61,7 +61,7 @@
                         <option value="under_review">Under Review</option>
                         <option value="approved">Approved</option>
                         <option value="rejected">Rejected</option>
-                        <option value="requires_more_info">Requires More Info</option>
+                        <option value="requires more info">Requires More Info</option>
                     </select>
 
                     <!-- Amount Range Filter -->
@@ -165,6 +165,7 @@ import BaseInput from '@/components/base/BaseInput.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import StatusBadge from '@/components/layout/StatusBadge.vue'
 import LoanReviewModal from '@/components/layout/LoanReviewModal.vue'
+import tableConfig from '@/config/tableConfig'
 import { useAuthStore } from '@/stores/UserAuth'
 import fetchWithCookies from '@/utils/fetchWrapper'
 import formatAmount from '@/utils/formatAmount'
@@ -185,16 +186,7 @@ const selectedAmountRange = ref('all')
 const showReviewModal = ref(false)
 const selectedApplication = ref(null)
 
-const tableColumns = [
-    { key: 'loan_application_id', label: 'Application ID' },
-    { key: 'applicant_name', label: 'Applicant' },
-    { key: 'amount', label: 'Amount' },
-    { key: 'duration', label: 'Duration' },
-    { key: 'status', label: 'Status' },
-    { key: 'submitted_at', label: 'Submitted' },
-    { key: 'reviewed_at', label: 'Reviewed' },
-    { key: 'actions', label: 'Actions' }
-]
+const tableColumns = tableConfig.loanApplications.columns
 
 const filteredApplications = computed(() => {
     let filtered = applications.value

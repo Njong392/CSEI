@@ -16,7 +16,7 @@
                 <div v-if="application" class="flex items-center gap-4">
                     <StatusBadge :status="application.status" size="large" />
                     <BaseButton
-                        v-if="isAdmin && (application.status === 'pending' || application.status === 'under_review')"
+                        v-if="isAdmin && (application.status === 'pending' || application.status === 'in-review')"
                         buttonType="button"
                         buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer"
                         @click="showReviewModal = true">

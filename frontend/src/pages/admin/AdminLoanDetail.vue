@@ -128,6 +128,7 @@
                     </div>
                 </div>
 
+
                 <!-- Engagement Letter Card -->
                 <div v-if="application.engagement_letter" class="bg-white rounded-lg shadow-lg border border-gray-200">
                     <div class="px-6 py-4 bg-gray-50 border-b">
@@ -241,15 +242,7 @@
                             </div>
                         </div>
 
-                        <div class="mt-4 pt-4 border-t">
-                            <BaseButton buttonType="button"
-                                buttonStyle="w-full px-4 py-2 border border-blue text-blue rounded-md hover:bg-blue-50 transition-colors cursor-pointer"
-                                @click="viewMemberProfile">
-                                <template #buttonLabel>
-                                    <i class="fas fa-user mr-2"></i>View Full Profile
-                                </template>
-                            </BaseButton>
-                        </div>
+                        
                     </div>
                 </div>
 
@@ -354,7 +347,7 @@ const fetchApplication = async () => {
             const res = await fetchWithCookies(`${baseUrl}/${route.params.id}`)
             application.value = res
 
-            // Fetch review history if available (you can add this endpoint to your backend)
+            // Fetch review history if available
             // const historyRes = await fetchWithCookies(`${baseUrl}/${route.params.id}/reviews`)
             // reviewHistory.value = historyRes
 
@@ -409,11 +402,6 @@ const viewEngagementLetter = () => {
         alert('No engagement letter available for this application.');
     }
 };
-
-const viewMemberProfile = () => {
-    // Navigate to member profile page
-    router.push({ name: 'member-profile', params: { id: application.value.applicant_id } })
-}
 
 const getRiskLevel = (amount) => {
     if (amount <= 500000) return 'Low'

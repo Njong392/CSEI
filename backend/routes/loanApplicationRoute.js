@@ -28,7 +28,7 @@ router.get("/", requireAuth, verifyRole, loanController.getLoanApplications);
 router.get("/stats", requireAuth, verifyRole, loanController.getLoanApplicationStats);
 
 // Get specific loan application (admin only)
-router.get("/:applicationId", requireAuth, verifyRole, loanController.getLoanApplication);
+router.get("/:applicationId", requireAuth, loanController.getLoanApplication);
 
 // Review loan application (admin only)
 router.put("/:applicationId/review", requireAuth, verifyRole, loanController.reviewLoanApplication);

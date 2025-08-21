@@ -8,7 +8,7 @@
         <!-- Success Message -->
         <div v-if="isSuccess" class="bg-green-50 border border-green-200 rounded-md p-4 mb-6">
             <div class="flex items-center">
-                <i class="fas fa-check-circle text-green-400 mr-2"></i>
+                
                 <div>
                     <p class="text-green-800 font-medium">Loan application submitted successfully!</p>
                     <p class="text-green-700 text-sm">Application ID: {{ applicationId }}</p>
@@ -54,7 +54,106 @@
                                 <option value="36">36 months</option>
                             </select>
                         </div>
+
+                        <!--Grace period-->
+                        <div>
+                            <label class="block text-sm font-medium text-deepgray mb-2">
+                                Grace Period <span class="text-red-500">*</span>
+                            </label>
+                            <select v-model="form.gracePeriod"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
+                                @change="clearError">
+                                <option value="">Select duration</option>
+                                <option value="6">6 months</option>
+                                <option value="12">12 months</option>
+                            </select>
+                        </div>
+
+                        <!--Loan type-->
+                        <div>
+                            <label class="block text-sm font-medium text-deepgray mb-2">
+                                Loan Type <span class="text-red-500">*</span>
+                            </label>
+                            <select v-model="form.loanType"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
+                                @change="clearError">
+                                <option value="">Select type</option>
+                                <option value="personal">Personal Loan</option>
+                                <option value="business">Business Loan</option>
+                            </select>
+                        </div>
                     </div>
+                </div>
+            </div>
+
+
+            <!-- Project Information Section -->
+            <div class="border-b border-gray-200">
+                <div class="px-6 py-4 bg-gray-50">
+                    <h2 class="text-xl font-semibold text-deepgray">Project Information</h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <!-- Legal Form -->
+                        <div>
+                            <label class="block text-sm font-medium text-deepgray mb-2">
+                                Legal Form of Business <span class="text-red-500">*</span>
+                            </label>
+                            <select v-model="form.legalForm"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
+                                @change="clearError">
+                                <option value="">Select legal form</option>
+                                <option value="sole_proprietorship">Sole Proprietorship</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="company">Company (Limited Liability)</option>
+                                <option value="cooperative">Cooperative</option>
+                                <option value="association">Association</option>
+                            </select>
+                        </div>
+
+                        <!-- Business Sector -->
+                        <div>
+                            <label class="block text-sm font-medium text-deepgray mb-2">
+                                Business Sector <span class="text-red-500">*</span>
+                            </label>
+                            <select v-model="form.businessSector"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
+                                @change="clearError">
+                                <option value="">Select business sector</option>
+                                <option value="agriculture">Agriculture & Farming</option>
+                                <option value="trade">Trade & Commerce</option>
+                                <option value="manufacturing">Manufacturing</option>
+                                <option value="services">Services</option>
+                                <option value="technology">Technology</option>
+                                <option value="education">Education</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="construction">Construction</option>
+                                <option value="transport">Transportation</option>
+                                <option value="hospitality">Hospitality & Tourism</option>
+                                <option value="finance">Finance</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Experience -->
+                        <div>
+                            <label class="block text-sm font-medium text-deepgray mb-2">
+                                Experience in Activity <span class="text-red-500">*</span>
+                            </label>
+                            <select v-model="form.experienceYears"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
+                                @change="clearError">
+                                <option value="">Select experience level</option>
+                                <option value="less_than_1">Less than 1 year</option>
+                                <option value="1_to_2">1-2 years</option>
+                                <option value="3_to_5">3-5 years</option>
+                                <option value="6_to_10">6-10 years</option>
+                                <option value="more_than_10">More than 10 years</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    
                 </div>
             </div>
 
@@ -81,18 +180,19 @@
                                 class="hidden" />
 
                             <div v-if="!selectedFile">
-                                
+
                                 <p class="text-lg font-medium text-deepgray">Drop your file here or click to browse</p>
                                 <p class="text-sm text-lightgray">PDF, DOC, DOCX up to 10MB</p>
                             </div>
 
                             <div v-else class="flex items-center justify-center gap-3">
-                                
+
                                 <div>
                                     <p class="font-medium text-deepgray">{{ selectedFile.name }}</p>
                                     <p class="text-sm text-lightgray">{{ formatFileSize(selectedFile.size) }}</p>
                                 </div>
-                                <button type="button" @click.stop="removeFile" class="text-red-500 hover:text-red-700 text-xs">
+                                <button type="button" @click.stop="removeFile"
+                                    class="text-red-500 hover:text-red-700 text-xs">
                                     Remove
                                 </button>
                             </div>
@@ -156,7 +256,7 @@
                         buttonStyle="px-4 py-2 border border-blue text-blue rounded-md hover:bg-blue-50 transition-colors cursor-pointer"
                         @click="addGuarantor">
                         <template #buttonLabel>
-                            <i class="fas fa-plus mr-2"></i>Add Guarantor
+                            Add Guarantor
                         </template>
                     </BaseButton>
                 </div>
@@ -180,7 +280,7 @@
                     :disabled="isLoading">
                     <template #buttonLabel>
                         <span v-if="isLoading">
-                            <i class="fas fa-spinner fa-spin mr-2"></i>Submitting...
+                            Submitting...
                         </span>
                         <span v-else>Submit Application</span>
                     </template>
@@ -206,7 +306,12 @@ const uploadUrl = `${import.meta.env.VITE_API_URL}/loans/upload-engagement-lette
 const form = ref({
     amount: '',
     duration: '',
+    gracePeriod: '',
+    loanType: '',
     engagement_letter: '',
+    legalForm: '',
+    businessSector: '',
+    experienceYears: '',
     guarantors: []
 })
 
@@ -293,7 +398,12 @@ const resetForm = () => {
     form.value = {
         amount: '',
         duration: '',
-        engagement_letter: '',
+        gracePeriod: '',
+        loanType: '',
+        engagementLetter: '',
+        legalForm: '',
+        businessSector: '',
+        experienceYears: '',
         guarantors: []
     }
     selectedFile.value = null

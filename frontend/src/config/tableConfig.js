@@ -65,12 +65,11 @@ const tableConfig = {
       { value: "in-review", label: "In Review" },
       { value: "approved", label: "Approved" },
       { value: "rejected", label: "Rejected" },
+      { value: "requires more info", label: "Requires More Info" },
     ],
   },
-};
 
-const loanTableConfig = {
-  adminLoanApplications: {
+  loanApplications: {
     columns: [
       { key: "loan_application_id", label: "Application ID" },
       { key: "applicant_name", label: "Applicant" },
@@ -83,25 +82,29 @@ const loanTableConfig = {
     ],
 
     statusOptions: [
-      { value: "all", label: "All Status" },
-      { value: "pending", label: "Pending" },
-      { value: "under_review", label: "Under Review" },
-      { value: "approved", label: "Approved" },
-      { value: "rejected", label: "Rejected" },
-      { value: "requires_more_info", label: "Requires More Info" },
-    ],
-  },
-
-  memberLoanApplications: {
-    columns: [
-      { key: "loan_application_id", label: "Application ID" },
-      { key: "amount", label: "Amount" },
-      { key: "duration", label: "Duration" },
-      { key: "status", label: "Status" },
-      { key: "submitted_at", label: "Submitted" },
-      { key: "actions", label: "Actions" },
+      {
+        value: "in-review",
+        label: "Under Review",
+        description: "Application is being reviewed by the team",
+      },
+      {
+        value: "approved",
+        label: "Approved",
+        description: "Loan application is approved for processing",
+      },
+      {
+        value: "rejected",
+        label: "Rejected",
+        description: "Loan application does not meet criteria",
+      },
+      {
+        value: "requires more info",
+        label: "Requires More Information",
+        description: "Additional documentation or information needed",
+      },
     ],
   },
 };
+
 
 export default tableConfig
