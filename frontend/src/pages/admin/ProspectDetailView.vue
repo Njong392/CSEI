@@ -29,7 +29,7 @@
         <!-- Success Message -->
         <div v-if="updateSuccess" class="bg-green-50 border border-green-200 rounded-md p-4 mb-6">
             <div class="flex items-center">
-                <i class="fas fa-check-circle text-green-400 mr-2"></i>
+                
                 <p class="text-green-800">Status updated successfully! Email notification sent to prospect.</p>
             </div>
         </div>

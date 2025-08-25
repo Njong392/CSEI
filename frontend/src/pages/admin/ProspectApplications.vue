@@ -37,7 +37,7 @@
 
         <!-- Prospects Table -->
         <div v-else>
-            <BaseTable :columns="tableColumns" :rows="filteredProspects">
+            <BaseTable :columns="tableColumns" :rows="paginatedProspects">
                 <template #tableData="{ rows }">
                     <tr v-for="prospect in rows" :key="prospect.prospectId" class="hover:bg-gray-50 cursor-pointer">
                         <td class="px-3 py-4 whitespace-nowrap">
@@ -72,10 +72,14 @@
 
             <!-- Empty State -->
             <div v-if="filteredProspects.length === 0" class="text-center py-8">
-           
+
                 <p class="text-lg text-lightgray">No prospects found</p>
                 <p class="text-sm text-gray">Try adjusting your search or filter criteria</p>
             </div>
+        </div>
+
+        <div class="flex justify-center mt-4" v-if="totalPages > 1">
+            <BasePagination :currentPage="currentPage" :totalPages="totalPages" @page-changed="handlePageChange" />
         </div>
     </main>
 </template>
@@ -85,6 +89,7 @@ import BaseTable from '@/components/base/BaseTable.vue';
 import BaseInput from '@/components/base/BaseInput.vue';
 import BaseButton from '@/components/base/BaseButton.vue';
 import StatusBadge from '@/components/layout/StatusBadge.vue';
+import BasePagination from '@/components/base/BasePagination.vue';
 import { ref, computed, onMounted } from 'vue';
 import tableConfig from '@/config/tableConfig';
 import { useAuthStore } from '@/stores/UserAuth';
@@ -93,7 +98,7 @@ import formatAmount from '@/utils/formatAmount';
 import formatDate from '@/utils/formatDate';
 import { useRouter } from 'vue-router';
 
-const prospects = ref(null)
+const prospects = ref([])
 const loading = ref(true);
 const error = ref(null);
 const searchQuery = ref('');
@@ -103,7 +108,8 @@ const statusOptions = tableConfig.prospectApplications.statusOptions
 const baseUrl = `${import.meta.env.VITE_API_URL}/prospects`;
 const auth = useAuthStore();
 const router = useRouter();
-
+const currentPage = ref(1)
+const itemsPerPage = 10
 
 const filteredProspects = computed(() => {
     let filtered = prospects.value;
@@ -127,6 +133,20 @@ const filteredProspects = computed(() => {
     return filtered;
 });
 
+const paginatedProspects = computed(() => {
+    const start = (currentPage.value - 1) * itemsPerPage
+    const end = start + itemsPerPage
+    return filteredProspects.value.slice(start, end)
+})
+
+const totalPages = computed(() => {
+    return Math.ceil(filteredProspects.value.length / itemsPerPage)
+})
+
+const handlePageChange = (page) => {
+    currentPage.value = page
+}
+
 const viewProspect = (prospectId) => {
     // Navigate to prospect detail view
     router.push({ name: 'prospect-detail', params: { id: prospectId } });
@@ -146,7 +166,7 @@ const fetchMemberTransactions = async () => {
                 createdAt: formatDate(prospect.submitted_at),
                 prospectId: prospect.id
             }))
-            //console.log(memberTransaction.value)
+            
         } catch (err) {
             error.value = err.message
         } finally {
@@ -158,6 +178,7 @@ const fetchMemberTransactions = async () => {
 
 onMounted(() => {
     fetchMemberTransactions();
+    
 });
 
 

@@ -3,7 +3,7 @@
         <div class="bg-white rounded-lg p-6 w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-4">
                 <h3 class="text-lg font-semibold text-deepgray">Review Loan Application</h3>
-                
+
             </div>
 
             <div v-if="application" class="mb-6">
@@ -96,10 +96,13 @@
 
                         <BaseButton buttonType="submit"
                             buttonStyle="px-4 py-2 bg-blue text-white rounded-md hover:bg-gray transition-colors cursor-pointer disabled:opacity-50"
-                            :disabled="isSubmitting || !comments.trim() || !selectedStatus">
+                            :disabled="isSubmitting || !comments.trim() || !selectedStatusapplication.status ===
+                                'approved' || application.status ===
+                                'rejected' || loading === true">
+
                             <template #buttonLabel>
                                 <span v-if="isSubmitting">
-                                    <i class="fas fa-spinner fa-spin mr-2"></i>Updating...
+
                                 </span>
                                 <span v-else>Update Status</span>
                             </template>

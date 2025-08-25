@@ -3,7 +3,7 @@
         <!-- Header -->
         <div class="mb-6">
             <button @click="goBack" class="flex items-center text-blue hover:text-blue-600 mb-4 transition-colors">
-                <i class="fas fa-arrow-left mr-2"></i>
+                >
                 Back to Loan Applications
             </button>
 
@@ -15,10 +15,10 @@
 
                 <div v-if="application" class="flex items-center gap-4">
                     <StatusBadge :status="application.status" size="large" />
-                    <BaseButton v-if="application.status === 'pending' || application.status === 'under_review'"
+                    <BaseButton v-if="application.status === 'pending' || application.status === 'in-review'"
                         buttonType="button"
-                        buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer"
-                        @click="showReviewModal = true">
+                        buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer "
+                        @click="showReviewModal = true" >
                         <template #buttonLabel>Update Status</template>
                     </BaseButton>
                 </div>
@@ -28,7 +28,7 @@
         <!-- Success Message -->
         <div v-if="updateSuccess" class="bg-green-50 border border-green-200 rounded-md p-4 mb-6">
             <div class="flex items-center">
-                <i class="fas fa-check-circle text-green-400 mr-2"></i>
+
                 <p class="text-green-800">Application status updated successfully! Email notification sent to applicant.
                 </p>
             </div>
@@ -90,17 +90,22 @@
                         </h2>
                     </div>
                     <div class="p-6">
-                        <div class="grid grid-cols-2 gap-6">
+                        <div class="grid grid-cols-3 gap-4">
                             <div>
                                 <label class="block text-sm font-medium text-lightgray mb-1">Requested Amount</label>
-                                <p class="text-3xl font-bold text-deepgray">
+                                <p class="text-2xl font-bold text-deepgray">
                                     {{ formatAmount(application.amount) }}
-                                    <span class="text-lg font-normal text-lightgray">FCFA</span>
+                                    <span class="text-xs font-normal text-lightgray">FCFA</span>
                                 </p>
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-lightgray mb-1">Duration</label>
                                 <p class="text-2xl font-semibold text-deepgray">{{ application.duration }} months</p>
+                            </div>
+                            <div v-if="application.grace_period">
+                                <label class="block text-sm font-medium text-lightgray mb-1">Grace Period</label>
+                                <p class="text-2xl font-semibold text-deepgray">{{ application.grace_period }} months
+                                </p>
                             </div>
                         </div>
 
@@ -119,12 +124,14 @@
                                         {{ getRiskLevel(application.amount) }}
                                     </p>
                                 </div>
-                                <div>
+                                <div v-if="application.loan_type">
                                     <span class="text-lightgray">Category:</span>
-                                    <p class="font-medium">{{ getLoanCategory(application.amount) }}</p>
+                                    <p class="font-medium">{{ application.loan_type }}</p>
                                 </div>
                             </div>
                         </div>
+
+
                     </div>
                 </div>
 
@@ -133,13 +140,13 @@
                 <div v-if="application.engagement_letter" class="bg-white rounded-lg shadow-lg border border-gray-200">
                     <div class="px-6 py-4 bg-gray-50 border-b">
                         <h2 class="text-xl font-semibold text-deepgray flex items-center">
-                            
+
                             Engagement Letter
                         </h2>
                     </div>
                     <div class="p-6">
                         <div class="flex items-center gap-4 p-4 bg-red-50 rounded-lg">
-                            
+
                             <div class="flex-1">
                                 <h4 class="font-medium text-deepgray">Loan Purpose & Repayment Plan</h4>
                                 <p class="text-sm text-lightgray mt-1">
@@ -209,6 +216,8 @@
                         </div>
                     </div>
                 </div>
+
+
             </div>
 
             <!-- Sidebar -->
@@ -217,7 +226,7 @@
                 <div class="bg-white rounded-lg shadow-lg border border-gray-200">
                     <div class="px-6 py-4 bg-gray-50 border-b">
                         <h2 class="text-xl font-semibold text-deepgray flex items-center">
-                            
+
                             Applicant Details
                         </h2>
                     </div>
@@ -225,7 +234,7 @@
                         <div class="text-center mb-4">
                             <div
                                 class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                                
+
                             </div>
                             <h3 class="font-semibold text-lg text-deepgray">{{ application.applicant_name }}</h3>
                             <p class="text-sm text-lightgray">{{ application.applicant_id }}</p>
@@ -233,18 +242,47 @@
 
                         <div class="space-y-3">
                             <div class="flex items-center gap-2">
-                                
+
                                 <span class="text-sm text-deepgray">{{ application.applicant_email }}</span>
                             </div>
                             <div class="flex items-center gap-2">
-                                
+
                                 <span class="text-sm text-deepgray">{{ application.applicant_phone }}</span>
                             </div>
+
                         </div>
 
-                        
+
                     </div>
                 </div>
+
+                <!--Financial standing-->
+                <div class="bg-white rounded-lg shadow-lg border border-gray-200">
+                    <div class="px-6 py-4 bg-gray-50 border-b">
+                        <h2 class="text-xl font-semibold text-deepgray flex items-center">
+
+                            Financial Standing
+                        </h2>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-lightgray mb-1">Legal Form</label>
+                            <p class="text-deepgray font-semibold">{{ application.legal_form || '—' }}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-lightgray mb-1">Business Sector</label>
+                            <p class="text-deepgray font-semibold">{{ application.business_sector || '—' }}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-lightgray mb-1">Experience in Activity</label>
+                            <p class="text-deepgray font-semibold">
+                                {{ application.experience_years || '—' }}
+                                <span class="text-xs font-normal text-lightgray">yrs</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
 
                 <!-- Quick Actions Card -->
                 <div class="bg-white rounded-lg shadow-lg border border-gray-200">
@@ -252,16 +290,16 @@
                         <h2 class="text-xl font-semibold text-deepgray">Quick Actions</h2>
                     </div>
                     <div class="p-6 space-y-3">
-                        <BaseButton v-if="application.status === 'pending' || application.status === 'under_review'"
+                        <BaseButton v-if="application.status === 'pending' || application.status === 'in-review'"
                             buttonType="button"
                             buttonStyle="w-full px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors cursor-pointer"
                             @click="quickApprove">
                             <template #buttonLabel>
-                               Quick Approve
+                                Quick Approve
                             </template>
                         </BaseButton>
 
-                        <BaseButton v-if="application.status === 'pending' || application.status === 'under_review'"
+                        <BaseButton v-if="application.status === 'pending' || application.status === 'in-review'"
                             buttonType="button"
                             buttonStyle="w-full px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors cursor-pointer"
                             @click="quickReject">
@@ -270,7 +308,7 @@
                             </template>
                         </BaseButton>
 
-                        <BaseButton buttonType="button"
+                        <BaseButton buttonType="button" v-if="application.status === 'pending' || application.status === 'in-review'"
                             buttonStyle="w-full px-4 py-2 bg-blue text-white rounded-md hover:bg-gray transition-colors cursor-pointer"
                             @click="showReviewModal = true">
                             <template #buttonLabel>

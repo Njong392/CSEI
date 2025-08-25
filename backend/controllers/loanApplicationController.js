@@ -310,7 +310,7 @@ exports.reviewLoanApplication = async (req, res) => {
   const validStatuses = [
     "approved",
     "rejected",
-    "in-review",
+    "under_review",
     "requires more info",
   ];
 

@@ -104,6 +104,170 @@ const tableConfig = {
       },
     ],
   },
+
+  loanApplicationForm: {
+    loanDuration: [
+      {
+        value: "",
+        label: "Select duration",
+      },
+      {
+        value: "6",
+        label: "6 Months",
+      },
+      {
+        value: "12",
+        label: "12 Months",
+      },
+      {
+        value: "18",
+        label: "18 Months",
+      },
+      {
+        value: "24",
+        label: "24 Months",
+      },
+      {
+        value: "36",
+        label: "36 Months",
+      },
+    ],
+
+    gracePeriod: [
+      {
+        value: "",
+        label: "Select duration",
+      },
+      {
+        value: "3",
+        label: "3 months",
+      },
+      {
+        value: "6",
+        label: "6 months",
+      },
+    ],
+
+    loanType: [
+      {
+        value: "",
+        label: "Select type",
+      },
+      {
+        value: "Personal",
+        label: "Personal Loan",
+      },
+      {
+        value: "Business",
+        label: "Business Loan",
+      },
+    ],
+
+    legalForm: [
+      {
+        value: "",
+        label: "Select legal form",
+      },
+      {
+        value: "Sole Proprietorship",
+        label: "Sole Proprietorship",
+      },
+      {
+        value: "Partnership",
+        label: "Partnership",
+      },
+      {
+        value: "Company",
+        label: "Company (Limited Liability)",
+      },
+      {
+        value: "Cooperative",
+        label: "Cooperative",
+      },
+      {
+        value: "Association",
+        label: "Association",
+      },
+    ],
+
+    businessSector: [
+      {
+        value: "",
+        label: "Select business sector",
+      },
+      {
+        value: "Agriculture",
+        label: "Agriculture & Farming",
+      },
+      {
+        value: "Trade",
+        label: "Trade & Commerce",
+      },
+      {
+        value: "Manufacturing",
+        label: "Manufacturing",
+      },
+      {
+        value: "Services",
+        label: "Services",
+      },
+      {
+        value: "Technology",
+        label: "Technology",
+      },
+      {
+        value: "Healthcare",
+        label: "Healthcare",
+      },
+      {
+        value: "Construction",
+        label: "Construction",
+      },
+      {
+        value: "Transportation",
+        label: "Transportation",
+      },
+      {
+        value: "Hospitality",
+        label: "Hospitality & Tourism",
+      },
+      {
+        value: "Finance",
+        label: "Finance",
+      },
+      {
+        value: "Other",
+        label: "Other",
+      },
+    ],
+
+    experienceYears: [
+      {
+        value: "",
+        label: "Select experience",
+      },
+      {
+        value: "less than 1",
+        label: "Less than 1 year",
+      },
+      {
+        value: "1-2",
+        label: "1-2 years",
+      },
+      {
+        value: "3-5",
+        label: "3-5 years",
+      },
+      {
+        value: "6-10",
+        label: "6-10 years",
+      },
+      {
+        value: "over 10",
+        label: "More than 10 years",
+      },
+    ],
+  },
 };
 
 

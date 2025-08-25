@@ -17,7 +17,7 @@
 
                 <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
                     <div class="flex items-center">
-                        <i class="fas fa-clock text-2xl text-yellow-500 mr-3"></i>
+
                         <div>
                             <p class="text-sm text-lightgray">Pending Review</p>
                             <p class="text-2xl font-bold text-deepgray">{{ (stats.pending || 0) + (stats.under_review ||
@@ -28,7 +28,7 @@
 
                 <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
                     <div class="flex items-center">
-                        <i class="fas fa-check-circle text-2xl text-green-500 mr-3"></i>
+
                         <div>
                             <p class="text-sm text-lightgray">Approved</p>
                             <p class="text-2xl font-bold text-deepgray">{{ stats.approved || 0 }}</p>
@@ -38,7 +38,7 @@
 
                 <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
                     <div class="flex items-center">
-                        <i class="fas fa-money-bill-wave text-2xl text-blue mr-3"></i>
+
                         <div>
                             <p class="text-sm text-lightgray">Total Approved Amount</p>
                             <p class="text-lg font-bold text-deepgray">
@@ -58,7 +58,7 @@
                         class="bg-powder text-sm px-4 py-3 rounded-sm shadow-lg outline-none border border-gray-300">
                         <option value="all">All Status</option>
                         <option value="pending">Pending</option>
-                        <option value="under_review">Under Review</option>
+                        <option value="in-review">Under Review</option>
                         <option value="approved">Approved</option>
                         <option value="rejected">Rejected</option>
                         <option value="requires more info">Requires More Info</option>
@@ -96,7 +96,7 @@
 
         <!-- Applications Table -->
         <div v-else>
-            <BaseTable :columns="tableColumns" :rows="filteredApplications">
+            <BaseTable :columns="tableColumns" :rows="paginatedApplications">
                 <template #tableData="{ rows }">
                     <tr v-for="application in rows" :key="application.loan_application_id"
                         class="hover:bg-gray-50 cursor-pointer">
@@ -132,7 +132,7 @@
                                 </BaseButton>
 
                                 <BaseButton
-                                    v-if="application.status === 'pending' || application.status === 'under_review'"
+                                    v-if="application.status === 'pending' || application.status === 'in-review'"
                                     buttonType="button"
                                     buttonStyle="bg-green-600 text-white px-3 py-1 rounded text-sm transition-colors cursor-pointer"
                                     @click="openReviewModal(application)">
@@ -152,6 +152,10 @@
             </div>
         </div>
 
+        <div class="flex justify-center mt-4" v-if="totalPages > 1">
+            <BasePagination :currentPage="currentPage" :totalPages="totalPages" @page-changed="handlePageChange" />
+        </div>
+
         <!-- Loan Review Modal -->
         <LoanReviewModal :is-open="showReviewModal" :application="selectedApplication" @close="showReviewModal = false"
             @update="reviewApplication" />
@@ -165,6 +169,7 @@ import BaseInput from '@/components/base/BaseInput.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import StatusBadge from '@/components/layout/StatusBadge.vue'
 import LoanReviewModal from '@/components/layout/LoanReviewModal.vue'
+import BasePagination from '@/components/base/BasePagination.vue'
 import tableConfig from '@/config/tableConfig'
 import { useAuthStore } from '@/stores/UserAuth'
 import fetchWithCookies from '@/utils/fetchWrapper'
@@ -185,6 +190,8 @@ const selectedStatus = ref('all')
 const selectedAmountRange = ref('all')
 const showReviewModal = ref(false)
 const selectedApplication = ref(null)
+const currentPage = ref(1)
+const itemsPerPage = 10
 
 const tableColumns = tableConfig.loanApplications.columns
 
@@ -237,6 +244,20 @@ const fetchApplications = async () => {
             loading.value = false
         }
     }
+}
+
+const paginatedApplications = computed(() => {
+    const start = (currentPage.value - 1) * itemsPerPage
+    const end = start + itemsPerPage
+    return filteredApplications.value.slice(start, end)
+})
+
+const totalPages = computed(() => {
+    return Math.ceil(filteredApplications.value.length / itemsPerPage)
+})
+
+const handlePageChange = (page) => {
+    currentPage.value = page
 }
 
 const viewApplication = (applicationId) => {

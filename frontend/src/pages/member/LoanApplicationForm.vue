@@ -8,7 +8,7 @@
         <!-- Success Message -->
         <div v-if="isSuccess" class="bg-green-50 border border-green-200 rounded-md p-4 mb-6">
             <div class="flex items-center">
-                
+
                 <div>
                     <p class="text-green-800 font-medium">Loan application submitted successfully!</p>
                     <p class="text-green-700 text-sm">Application ID: {{ applicationId }}</p>
@@ -46,12 +46,9 @@
                             <select v-model="form.duration"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 @change="clearError">
-                                <option value="">Select duration</option>
-                                <option value="6">6 months</option>
-                                <option value="12">12 months</option>
-                                <option value="18">18 months</option>
-                                <option value="24">24 months</option>
-                                <option value="36">36 months</option>
+                                <option v-for="option in loanDurationList" :key="option.value" :value="option.value">
+                                    {{ option.label }}
+                                </option>
                             </select>
                         </div>
 
@@ -63,9 +60,9 @@
                             <select v-model="form.gracePeriod"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 @change="clearError">
-                                <option value="">Select duration</option>
-                                <option value="6">6 months</option>
-                                <option value="12">12 months</option>
+                                <option v-for="option in gracePeriodList" :key="option.value" :value="option.value">
+                                    {{ option.label }}
+                                </option>
                             </select>
                         </div>
 
@@ -77,9 +74,9 @@
                             <select v-model="form.loanType"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 @change="clearError">
-                                <option value="">Select type</option>
-                                <option value="personal">Personal Loan</option>
-                                <option value="business">Business Loan</option>
+                                <option v-for="option in loanTypeList" :key="option.value" :value="option.value">
+                                    {{ option.label }}
+                                </option>
                             </select>
                         </div>
                     </div>
@@ -102,12 +99,9 @@
                             <select v-model="form.legalForm"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 @change="clearError">
-                                <option value="">Select legal form</option>
-                                <option value="sole_proprietorship">Sole Proprietorship</option>
-                                <option value="partnership">Partnership</option>
-                                <option value="company">Company (Limited Liability)</option>
-                                <option value="cooperative">Cooperative</option>
-                                <option value="association">Association</option>
+                                <option v-for="option in legalFormList" :key="option.value" :value="option.value">
+                                    {{ option.label }}
+                                </option>
                             </select>
                         </div>
 
@@ -119,19 +113,9 @@
                             <select v-model="form.businessSector"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 @change="clearError">
-                                <option value="">Select business sector</option>
-                                <option value="agriculture">Agriculture & Farming</option>
-                                <option value="trade">Trade & Commerce</option>
-                                <option value="manufacturing">Manufacturing</option>
-                                <option value="services">Services</option>
-                                <option value="technology">Technology</option>
-                                <option value="education">Education</option>
-                                <option value="healthcare">Healthcare</option>
-                                <option value="construction">Construction</option>
-                                <option value="transport">Transportation</option>
-                                <option value="hospitality">Hospitality & Tourism</option>
-                                <option value="finance">Finance</option>
-                                <option value="other">Other</option>
+                                <option v-for="option in businessSectorList" :key="option.value" :value="option.value">
+                                    {{ option.label }}
+                                </option>
                             </select>
                         </div>
 
@@ -143,17 +127,14 @@
                             <select v-model="form.experienceYears"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 @change="clearError">
-                                <option value="">Select experience level</option>
-                                <option value="less_than_1">Less than 1 year</option>
-                                <option value="1_to_2">1-2 years</option>
-                                <option value="3_to_5">3-5 years</option>
-                                <option value="6_to_10">6-10 years</option>
-                                <option value="more_than_10">More than 10 years</option>
+                                <option v-for="option in experienceYearsList" :key="option.value" :value="option.value">
+                                    {{ option.label }}
+                                </option>
                             </select>
                         </div>
                     </div>
 
-                    
+
                 </div>
             </div>
 
@@ -227,10 +208,10 @@
                         class="mb-4 p-4 border border-gray-200 rounded-lg">
                         <div class="flex justify-between items-center mb-3">
                             <h4 class="font-medium text-deepgray">Guarantor {{ index + 1 }}</h4>
-                            <button type="button" @click="removeGuarantor(index)"
-                                class="text-red-500 hover:text-red-700">
-                                <i class="fas fa-times"></i>
-                            </button>
+                            <BaseButton buttonType="button" @click="removeGuarantor(index)"
+                                buttonStyle="text-red-500 hover:text-red-700 cursor-pointer">
+                                <template #buttonLabel>Remove</template>
+                            </BaseButton>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -297,7 +278,7 @@ import BaseButton from '@/components/base/BaseButton.vue'
 import fetchWithCookies from '@/utils/fetchWrapper'
 import checkRequiredFields from '@/utils/validation'
 import { uploadFileWithProgress, validateFile, formatFileSize } from '@/utils/fileUpload'
-
+import tableConfig from '@/config/tableConfig'
 
 
 const baseUrl = `${import.meta.env.VITE_API_URL}/loans`
@@ -323,6 +304,12 @@ const isSuccess = ref(false)
 const applicationId = ref('')
 const error = ref('')
 const fileInput = ref(null)
+const loanDurationList = tableConfig.loanApplicationForm.loanDuration
+const gracePeriodList = tableConfig.loanApplicationForm.gracePeriod
+const loanTypeList = tableConfig.loanApplicationForm.loanType
+const legalFormList = tableConfig.loanApplicationForm.legalForm
+const businessSectorList = tableConfig.loanApplicationForm.businessSector
+const experienceYearsList = tableConfig.loanApplicationForm.experienceYears
 
 const clearError = () => {
     error.value = ''
