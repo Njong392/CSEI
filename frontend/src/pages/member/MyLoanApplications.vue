@@ -4,13 +4,13 @@
             <h1 class="text-black font-medium text-3xl mb-4">My Loan Applications</h1>
 
             <div class="flex justify-between items-center">
-                <p class="text-lightgray">Track the status of your loan applications</p>
+                <p class="text-lightgray text-sm md:text-lg">Track the status of your loan applications</p>
 
                 <RouterLink to="/loans/apply">
                     <BaseButton buttonType="button"
-                        buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer">
+                        buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer text-sm md:text-lg">
                         <template #buttonLabel>
-                            <i class="fas fa-plus mr-2"></i>New Application
+                           New Application
                         </template>
                     </BaseButton>
                 </RouterLink>

@@ -3,7 +3,7 @@
         <!--Account Summary-->
         <section class="mb-14">
             <h1 class="text-black font-medium text-3xl mb-4">Account Summary</h1>
-            <div class="flex gap-5">
+            <div class="flex flex-col md:flex-row gap-3 md:gap-5">
                 <Card :cardContent="formatAmount(memberData.member.balance)" cardLabel="Account Balance"
                     bgColor="bg-gray" textColor="text-white" />
 
@@ -13,12 +13,12 @@
         </section>
 
         <section>
-            <div class="flex justify-between items-center mb-4">
+            <div class="block md:flex justify-between items-center mb-4">
                 <h1 class="text-black font-medium text-3xl">Recent Transactions</h1>
 
                 <!-- Time period selector -->
                 <div class="flex items-center space-x-2">
-                    <label for="timePeriod" class="text-sm font-medium text-gray-700">Show transactions from:</label>
+                    <label for="timePeriod" class="text-xs md:text-sm font-medium text-gray-700">Show transactions from:</label>
                     <select id="timePeriod" v-model="selectedTimePeriod"
                         class="px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm">
                         <option value="7">Last 7 days</option>

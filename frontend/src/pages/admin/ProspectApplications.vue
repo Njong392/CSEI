@@ -4,7 +4,7 @@
             <h1 class="text-black font-medium text-3xl mb-4">Prospect Applications</h1>
 
             <!-- Filters and Search -->
-            <div class="flex justify-between items-center mb-6">
+            <div class="block md:flex justify-between items-center mb-6">
                 <div class="flex gap-4 items-center">
                     <!-- Status Filter -->
                     <select v-model="selectedStatus"
@@ -15,7 +15,7 @@
                     </select>
                 </div>
 
-                <div class="flex gap-4 items-center">
+                <div class="flex gap-4 items-center mt-4 md:mt-0">
                     <!-- Search Input -->
                     <BaseInput inputType="text" inputPlaceholder="Search prospects..."
                         inputStyle="bg-powder text-sm px-4 py-3 rounded-full shadow-lg outline-none w-80"

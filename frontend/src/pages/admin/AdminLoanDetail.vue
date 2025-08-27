@@ -7,7 +7,7 @@
                 Back to Loan Applications
             </button>
 
-            <div class="flex justify-between items-start">
+            <div class="block md:flex justify-between items-start">
                 <div>
                     <h1 class="text-3xl font-bold text-deepgray mb-2">Loan Application Review</h1>
                     <p class="text-lightgray">Application #{{ route.params.id }}</p>
@@ -55,7 +55,7 @@
                 <div class="bg-white rounded-lg shadow-lg border border-gray-200">
                     <div class="px-6 py-4 bg-gray-50 border-b">
                         <h2 class="text-xl font-semibold text-deepgray flex items-center">
-                            <i class="fas fa-file-invoice text-blue mr-2"></i>
+                           
                             Application Summary
                         </h2>
                     </div>
@@ -85,12 +85,12 @@
                 <div class="bg-white rounded-lg shadow-lg border border-gray-200">
                     <div class="px-6 py-4 bg-gray-50 border-b">
                         <h2 class="text-xl font-semibold text-deepgray flex items-center">
-                            <i class="fas fa-money-bill-wave text-green-500 mr-2"></i>
+                          
                             Loan Details
                         </h2>
                     </div>
                     <div class="p-6">
-                        <div class="grid grid-cols-3 gap-4">
+                        <div class="block md:grid grid-cols-3 gap-4">
                             <div>
                                 <label class="block text-sm font-medium text-lightgray mb-1">Requested Amount</label>
                                 <p class="text-2xl font-bold text-deepgray">
@@ -145,7 +145,7 @@
                         </h2>
                     </div>
                     <div class="p-6">
-                        <div class="flex items-center gap-4 p-4 bg-red-50 rounded-lg">
+                        <div class="block md:flex items-center gap-4 p-4 bg-red-50 rounded-lg">
 
                             <div class="flex-1">
                                 <h4 class="font-medium text-deepgray">Loan Purpose & Repayment Plan</h4>
@@ -154,7 +154,7 @@
                                 </p>
                             </div>
                             <BaseButton buttonType="button"
-                                buttonStyle="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-colors cursor-pointer"
+                                buttonStyle="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-colors cursor-pointer mt-2 md:mt-0"
                                 @click="viewEngagementLetter">
                                 <template #buttonLabel>
                                     Open Document

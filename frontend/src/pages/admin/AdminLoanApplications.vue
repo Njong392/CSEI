@@ -51,8 +51,8 @@
             </div>
 
             <!-- Filters and Search -->
-            <div class="flex justify-between items-center mb-6">
-                <div class="flex gap-4 items-center">
+            <div class="block md:flex justify-between items-center mb-6">
+                <div class="block md:flex gap-4 items-center">
                     <!-- Status Filter -->
                     <select v-model="selectedStatus"
                         class="bg-powder text-sm px-4 py-3 rounded-sm shadow-lg outline-none border border-gray-300">
@@ -66,7 +66,7 @@
 
                     <!-- Amount Range Filter -->
                     <select v-model="selectedAmountRange"
-                        class="bg-powder text-sm px-4 py-3 rounded-sm shadow-lg outline-none border border-gray-300">
+                        class="bg-powder text-sm px-4 py-3 rounded-sm shadow-lg outline-none border border-gray-300 mt-2 md:mt-0"> 
                         <option value="all">All Amounts</option>
                         <option value="0-500000">Under 500K FCFA</option>
                         <option value="500000-1000000">500K - 1M FCFA</option>
@@ -75,7 +75,7 @@
                     </select>
                 </div>
 
-                <div class="flex gap-4 items-center">
+                <div class="flex gap-4 items-center mt-4 md:mt-0">
                     <!-- Search Input -->
                     <BaseInput inputType="text" inputPlaceholder="Search applications..."
                         inputStyle="bg-powder text-sm px-4 py-3 rounded-full shadow-lg outline-none w-80"
