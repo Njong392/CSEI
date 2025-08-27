@@ -57,7 +57,7 @@
                         :disabled="isSubmitting || !comment.trim()">
                         <template #buttonLabel>
                             <span v-if="isSubmitting">
-                                <i class="fas fa-spinner fa-spin mr-2"></i>Updating...
+                                
                             </span>
                             <span v-else>Update Status</span>
                         </template>

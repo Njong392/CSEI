@@ -16,7 +16,7 @@
                 <div v-if="application" class="flex items-center gap-4">
                     <StatusBadge :status="application.status" size="large" />
                     <BaseButton
-                        v-if="isAdmin && (application.status === 'pending' || application.status === 'under_review')"
+                        v-if="isAdmin && (application.status === 'pending' || application.status === 'in-review')"
                         buttonType="button"
                         buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer"
                         @click="showReviewModal = true">
@@ -188,12 +188,12 @@
                     buttonStyle="px-4 py-2 border border-blue text-blue rounded-md hover:bg-blue-50 transition-colors cursor-pointer"
                     @click="viewEngagementLetter">
                     <template #buttonLabel>
-                        <i class="fas fa-download mr-2"></i>Download Letter
+                        Download Letter
                     </template>
                 </BaseButton>
 
                 <BaseButton
-                    v-if="isAdmin && (application.status === 'pending' || application.status === 'under_review')"
+                    v-if="isAdmin && (application.status === 'pending' || application.status === 'in-review')"
                     buttonType="button"
                     buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer"
                     @click="showReviewModal = true">

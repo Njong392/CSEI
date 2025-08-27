@@ -1,5 +1,5 @@
 <template>
-    <div class="rounded-lg w-2xl" :class="bgColor">
+    <div class="rounded-lg w-full" :class="bgColor">
         <span class="flex flex-col gap-6 p-5 items-left" :class="textColor">
             <p class="text-sm">{{ cardLabel }}</p>
             <span class="flex items-baseline">

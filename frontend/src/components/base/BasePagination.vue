@@ -1,12 +1,13 @@
 <template>
-    <nav class="flex items-center justify-between px-4 py-3 bg-white border border-gray-200 rounded-lg shadow-sm">
+    <nav
+        class="flex items-center justify-between md:px-4 md:py-3 bg-white md:border md:border-gray-200 rounded-lg shadow-sm text-sm">
         <!-- Previous button -->
         <button @click="goToPrevious" :disabled="currentPage <= 1"
-            class="flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-l-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+            class="flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white md:border md:border-gray-300 rounded-l-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
             </svg>
-            Previous
+            <span class="hidden md:block">Previous</span>
         </button>
 
         <!-- Page numbers -->
@@ -41,11 +42,12 @@
 
         <!-- Next button -->
         <button @click="goToNext" :disabled="currentPage >= totalPages"
-            class="flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
-            Next
+            class="flex items-center px-3 py-2 text-sm font-medium text-gray-500 bg-white md:border md:border-gray-300 rounded-r-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+            <span class="hidden md:block">Next</span>
             <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
+
         </button>
     </nav>
 </template>

@@ -128,7 +128,7 @@ exports.submitLoanApplication = async (req, res) => {
     });
   }
 
-  const { amount, duration, engagement_letter, guarantors = [] } = req.body;
+  const { amount, duration, engagement_letter, gracePeriod, loanType, legalForm, businessSector, experienceYears, guarantors = [] } = req.body;
 
   try {
     // Check if member exists and get member details
@@ -169,16 +169,24 @@ exports.submitLoanApplication = async (req, res) => {
     request.input("amount", sql.Decimal(18, 2), amount);
     request.input("duration", sql.Int, duration);
     request.input("engagement_letter", sql.VarChar(255), engagement_letter);
+    request.input("grace_period", sql.Int, gracePeriod);
+    request.input("loan_type", sql.VarChar(50), loanType);
+    request.input("legal_form", sql.VarChar(255), legalForm);
+    request.input("business_sector", sql.VarChar(255), businessSector);
+    request.input("experience_years", sql.VarChar(50), experienceYears);
     request.input("status", sql.VarChar(20), "pending");
     request.input("submitted_at", sql.DateTime, new Date());
 
-    await request.query(`
+
+      await request.query(`
             INSERT INTO LoanApplications (
                 loan_application_id, applicant_id, amount, duration, 
-                engagement_letter, status, submitted_at
+                engagement_letter, grace_period, loan_type, legal_form, 
+                business_sector, experience_years, status, submitted_at
             ) VALUES (
                 @loan_application_id, @applicant_id, @amount, @duration,
-                @engagement_letter, @status, @submitted_at
+                @engagement_letter, @grace_period, @loan_type, @legal_form, 
+                @business_sector, @experience_years, @status, @submitted_at
             )
         `);
 
@@ -303,7 +311,7 @@ exports.reviewLoanApplication = async (req, res) => {
     "approved",
     "rejected",
     "under_review",
-    "requires_more_info",
+    "requires more info",
   ];
 
   if (!validStatuses.includes(status)) {
@@ -397,13 +405,14 @@ exports.reviewLoanApplication = async (req, res) => {
         `;
 
     const mailOptions = {
-      from: '"CSEI Loan Department" <loans@csei.com>',
+      from: "CSEI Loan Update",
       to: application.applicant_email,
       subject: emailSubject,
       html: emailContent,
     };
 
     await transporter.sendMail(mailOptions);
+    
 
     res.status(200).json({
       message: "Loan application review completed",

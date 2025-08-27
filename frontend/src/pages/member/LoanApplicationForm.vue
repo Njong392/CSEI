@@ -8,7 +8,7 @@
         <!-- Success Message -->
         <div v-if="isSuccess" class="bg-green-50 border border-green-200 rounded-md p-4 mb-6">
             <div class="flex items-center">
-                <i class="fas fa-check-circle text-green-400 mr-2"></i>
+
                 <div>
                     <p class="text-green-800 font-medium">Loan application submitted successfully!</p>
                     <p class="text-green-700 text-sm">Application ID: {{ applicationId }}</p>
@@ -46,15 +46,95 @@
                             <select v-model="form.duration"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 @change="clearError">
-                                <option value="">Select duration</option>
-                                <option value="6">6 months</option>
-                                <option value="12">12 months</option>
-                                <option value="18">18 months</option>
-                                <option value="24">24 months</option>
-                                <option value="36">36 months</option>
+                                <option v-for="option in loanDurationList" :key="option.value" :value="option.value">
+                                    {{ option.label }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <!--Grace period-->
+                        <div>
+                            <label class="block text-sm font-medium text-deepgray mb-2">
+                                Grace Period <span class="text-red-500">*</span>
+                            </label>
+                            <select v-model="form.gracePeriod"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
+                                @change="clearError">
+                                <option v-for="option in gracePeriodList" :key="option.value" :value="option.value">
+                                    {{ option.label }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <!--Loan type-->
+                        <div>
+                            <label class="block text-sm font-medium text-deepgray mb-2">
+                                Loan Type <span class="text-red-500">*</span>
+                            </label>
+                            <select v-model="form.loanType"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
+                                @change="clearError">
+                                <option v-for="option in loanTypeList" :key="option.value" :value="option.value">
+                                    {{ option.label }}
+                                </option>
                             </select>
                         </div>
                     </div>
+                </div>
+            </div>
+
+
+            <!-- Project Information Section -->
+            <div class="border-b border-gray-200">
+                <div class="px-6 py-4 bg-gray-50">
+                    <h2 class="text-xl font-semibold text-deepgray">Project Information</h2>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <!-- Legal Form -->
+                        <div>
+                            <label class="block text-sm font-medium text-deepgray mb-2">
+                                Legal Form of Business <span class="text-red-500">*</span>
+                            </label>
+                            <select v-model="form.legalForm"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
+                                @change="clearError">
+                                <option v-for="option in legalFormList" :key="option.value" :value="option.value">
+                                    {{ option.label }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Business Sector -->
+                        <div>
+                            <label class="block text-sm font-medium text-deepgray mb-2">
+                                Business Sector <span class="text-red-500">*</span>
+                            </label>
+                            <select v-model="form.businessSector"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
+                                @change="clearError">
+                                <option v-for="option in businessSectorList" :key="option.value" :value="option.value">
+                                    {{ option.label }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Experience -->
+                        <div>
+                            <label class="block text-sm font-medium text-deepgray mb-2">
+                                Experience in Activity <span class="text-red-500">*</span>
+                            </label>
+                            <select v-model="form.experienceYears"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
+                                @change="clearError">
+                                <option v-for="option in experienceYearsList" :key="option.value" :value="option.value">
+                                    {{ option.label }}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+
                 </div>
             </div>
 
@@ -81,18 +161,19 @@
                                 class="hidden" />
 
                             <div v-if="!selectedFile">
-                                
+
                                 <p class="text-lg font-medium text-deepgray">Drop your file here or click to browse</p>
                                 <p class="text-sm text-lightgray">PDF, DOC, DOCX up to 10MB</p>
                             </div>
 
                             <div v-else class="flex items-center justify-center gap-3">
-                                
+
                                 <div>
                                     <p class="font-medium text-deepgray">{{ selectedFile.name }}</p>
                                     <p class="text-sm text-lightgray">{{ formatFileSize(selectedFile.size) }}</p>
                                 </div>
-                                <button type="button" @click.stop="removeFile" class="text-red-500 hover:text-red-700 text-xs">
+                                <button type="button" @click.stop="removeFile"
+                                    class="text-red-500 hover:text-red-700 text-xs">
                                     Remove
                                 </button>
                             </div>
@@ -127,10 +208,10 @@
                         class="mb-4 p-4 border border-gray-200 rounded-lg">
                         <div class="flex justify-between items-center mb-3">
                             <h4 class="font-medium text-deepgray">Guarantor {{ index + 1 }}</h4>
-                            <button type="button" @click="removeGuarantor(index)"
-                                class="text-red-500 hover:text-red-700">
-                                <i class="fas fa-times"></i>
-                            </button>
+                            <BaseButton buttonType="button" @click="removeGuarantor(index)"
+                                buttonStyle="text-red-500 hover:text-red-700 cursor-pointer">
+                                <template #buttonLabel>Remove</template>
+                            </BaseButton>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -156,7 +237,7 @@
                         buttonStyle="px-4 py-2 border border-blue text-blue rounded-md hover:bg-blue-50 transition-colors cursor-pointer"
                         @click="addGuarantor">
                         <template #buttonLabel>
-                            <i class="fas fa-plus mr-2"></i>Add Guarantor
+                            Add Guarantor
                         </template>
                     </BaseButton>
                 </div>
@@ -180,7 +261,7 @@
                     :disabled="isLoading">
                     <template #buttonLabel>
                         <span v-if="isLoading">
-                            <i class="fas fa-spinner fa-spin mr-2"></i>Submitting...
+                            Submitting...
                         </span>
                         <span v-else>Submit Application</span>
                     </template>
@@ -197,7 +278,7 @@ import BaseButton from '@/components/base/BaseButton.vue'
 import fetchWithCookies from '@/utils/fetchWrapper'
 import checkRequiredFields from '@/utils/validation'
 import { uploadFileWithProgress, validateFile, formatFileSize } from '@/utils/fileUpload'
-
+import tableConfig from '@/config/tableConfig'
 
 
 const baseUrl = `${import.meta.env.VITE_API_URL}/loans`
@@ -206,7 +287,12 @@ const uploadUrl = `${import.meta.env.VITE_API_URL}/loans/upload-engagement-lette
 const form = ref({
     amount: '',
     duration: '',
+    gracePeriod: '',
+    loanType: '',
     engagement_letter: '',
+    legalForm: '',
+    businessSector: '',
+    experienceYears: '',
     guarantors: []
 })
 
@@ -218,6 +304,12 @@ const isSuccess = ref(false)
 const applicationId = ref('')
 const error = ref('')
 const fileInput = ref(null)
+const loanDurationList = tableConfig.loanApplicationForm.loanDuration
+const gracePeriodList = tableConfig.loanApplicationForm.gracePeriod
+const loanTypeList = tableConfig.loanApplicationForm.loanType
+const legalFormList = tableConfig.loanApplicationForm.legalForm
+const businessSectorList = tableConfig.loanApplicationForm.businessSector
+const experienceYearsList = tableConfig.loanApplicationForm.experienceYears
 
 const clearError = () => {
     error.value = ''
@@ -293,7 +385,12 @@ const resetForm = () => {
     form.value = {
         amount: '',
         duration: '',
-        engagement_letter: '',
+        gracePeriod: '',
+        loanType: '',
+        engagementLetter: '',
+        legalForm: '',
+        businessSector: '',
+        experienceYears: '',
         guarantors: []
     }
     selectedFile.value = null

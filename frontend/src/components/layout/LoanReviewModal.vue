@@ -3,9 +3,7 @@
         <div class="bg-white rounded-lg p-6 w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-4">
                 <h3 class="text-lg font-semibold text-deepgray">Review Loan Application</h3>
-                <button @click="closeModal" class="text-gray hover:text-deepgray">
-                    <i class="fas fa-times"></i>
-                </button>
+
             </div>
 
             <div v-if="application" class="mb-6">
@@ -98,10 +96,13 @@
 
                         <BaseButton buttonType="submit"
                             buttonStyle="px-4 py-2 bg-blue text-white rounded-md hover:bg-gray transition-colors cursor-pointer disabled:opacity-50"
-                            :disabled="isSubmitting || !comments.trim() || !selectedStatus">
+                            :disabled="isSubmitting || !comments.trim() || !selectedStatusapplication.status ===
+                                'approved' || application.status ===
+                                'rejected' || loading === true">
+
                             <template #buttonLabel>
                                 <span v-if="isSubmitting">
-                                    <i class="fas fa-spinner fa-spin mr-2"></i>Updating...
+
                                 </span>
                                 <span v-else>Update Status</span>
                             </template>
@@ -119,6 +120,8 @@ import BaseButton from '@/components/base/BaseButton.vue'
 import StatusBadge from '@/components/layout/StatusBadge.vue'
 import formatAmount from '@/utils/formatAmount'
 import formatDate from '@/utils/formatDate'
+import tableConfig from '@/config/tableConfig'
+
 
 const props = defineProps({
     isOpen: Boolean,
@@ -132,28 +135,7 @@ const comments = ref('')
 const isSubmitting = ref(false)
 const error = ref('')
 
-const statusOptions = [
-    {
-        value: 'under_review',
-        label: 'Under Review',
-        description: 'Application is being reviewed by the team'
-    },
-    {
-        value: 'approved',
-        label: 'Approved',
-        description: 'Loan application is approved for processing'
-    },
-    {
-        value: 'rejected',
-        label: 'Rejected',
-        description: 'Loan application does not meet criteria'
-    },
-    {
-        value: 'requires_more_info',
-        label: 'Requires More Information',
-        description: 'Additional documentation or information needed'
-    }
-]
+const statusOptions = tableConfig.loanApplications.statusOptions
 
 const handleSubmit = async () => {
     if (!selectedStatus.value || !comments.value.trim()) {
