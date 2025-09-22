@@ -1,16 +1,16 @@
 <template>
     <main class="mt-4 p-5">
         <div class="mb-6">
-            <h1 class="text-black font-medium text-3xl mb-4">My Loan Applications</h1>
+            <h1 class="text-black font-medium text-3xl mb-4">{{ $t('memberLoans.myLoanApplications.title') }}</h1>
 
             <div class="flex justify-between items-center">
-                <p class="text-lightgray text-sm md:text-lg">Track the status of your loan applications</p>
+                <p class="text-lightgray text-sm md:text-lg">{{ $t('memberLoans.myLoanApplications.trackStatus') }}</p>
 
                 <RouterLink to="/loans/apply">
                     <BaseButton buttonType="button"
                         buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer text-sm md:text-lg">
                         <template #buttonLabel>
-                           New Application
+                           {{ $t('memberLoans.myLoanApplications.newApplication') }}
                         </template>
                     </BaseButton>
                 </RouterLink>
@@ -24,7 +24,7 @@
 
         <!-- Error State -->
         <div v-else-if="error" class="text-red-500 text-center p-4">
-            <p>Error loading loan applications: {{ error }}</p>
+            <p>{{ $t('memberLoans.myLoanApplications.errorLoading', { error }) }}</p>
         </div>
 
         <!-- Applications List -->
@@ -35,10 +35,10 @@
                     <div class="flex justify-between items-start mb-4">
                         <div>
                             <h3 class="text-lg font-semibold text-deepgray">
-                                Application #{{ application.loan_application_id }}
+                               {{ $t('memberLoans.myLoanApplications.application.number', { id: application.loan_application_id }) }}
                             </h3>
                             <p class="text-sm text-lightgray">
-                                Submitted on {{ formatDate(application.submitted_at) }}
+                                {{ $t('memberLoans.myLoanApplications.application.submittedOn', { date: formatDate(application.submitted_at) }) }}
                             </p>
                         </div>
                         <StatusBadge :status="application.status" />
@@ -46,18 +46,18 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Loan Amount</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{ $t('memberLoans.myLoanApplications.application.loanAmount') }}</label>
                             <p class="text-lg font-semibold text-deepgray">
                                 {{ formatAmount(application.amount) }}
                                 <span class="text-sm font-normal text-lightgray">FCFA</span>
                             </p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Duration</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{ $t('memberLoans.myLoanApplications.application.duration') }}</label>
                             <p class="text-deepgray">{{ application.duration }} months</p>
                         </div>
                         <div v-if="application.reviewed_at">
-                            <label class="block text-sm font-medium text-lightgray mb-1">Reviewed Date</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{ $t('memberLoans.myLoanApplications.application.reviewedDate') }}</label>
                             <p class="text-deepgray">{{ formatDate(application.reviewed_at) }}</p>
                         </div>
                     </div>
@@ -66,10 +66,9 @@
                     <div v-if="application.status === 'approved'"
                         class="bg-green-50 border border-green-200 rounded-md p-3 mb-4">
                         <div class="flex items-center">
-                            <i class="fas fa-check-circle text-green-400 mr-2"></i>
+                            
                             <p class="text-green-800 text-sm">
-                                Congratulations! Your loan has been approved. Our team will contact you for
-                                disbursement.
+                                {{ $t('memberLoans.myLoanApplications.application.approved') }}
                             </p>
                         </div>
                     </div>
@@ -77,9 +76,9 @@
                     <div v-else-if="application.status === 'rejected'"
                         class="bg-red-50 border border-red-200 rounded-md p-3 mb-4">
                         <div class="flex items-center">
-                            <i class="fas fa-times-circle text-red-400 mr-2"></i>
+                            
                             <p class="text-red-800 text-sm">
-                                Your loan application was not approved. Please contact support for more information.
+                                {{ $t('memberLoans.myLoanApplications.application.rejected') }}
                             </p>
                         </div>
                     </div>
@@ -87,18 +86,18 @@
                     <div v-else-if="application.status === 'requires_more_info'"
                         class="bg-yellow-50 border border-yellow-200 rounded-md p-3 mb-4">
                         <div class="flex items-center">
-                            <i class="fas fa-info-circle text-yellow-400 mr-2"></i>
+                            
                             <p class="text-yellow-800 text-sm">
-                                Additional information is required. Please check your email or contact our support team.
+                                {{ $t('memberLoans.myLoanApplications.application.requiresMoreInfo') }}
                             </p>
                         </div>
                     </div>
 
                     <div v-else class="bg-blue-50 border border-blue-200 rounded-md p-3 mb-4">
                         <div class="flex items-center">
-                            <i class="fas fa-clock text-blue-400 mr-2"></i>
+                            
                             <p class="text-blue-800 text-sm">
-                                Your application is being reviewed. You will be notified once a decision is made.
+                                {{ $t('memberLoans.myLoanApplications.application.inReview') }}
                             </p>
                         </div>
                     </div>
@@ -108,14 +107,14 @@
                         <BaseButton buttonType="button"
                             buttonStyle="px-4 py-2 border border-gray-300 rounded-md text-deepgray hover:bg-gray-50 transition-colors cursor-pointer"
                             @click="viewApplication(application.loan_application_id)">
-                            <template #buttonLabel>View Details</template>
+                            <template #buttonLabel>{{ $t('memberLoans.myLoanApplications.actions.viewDetails') }}</template>
                         </BaseButton>
 
                         <BaseButton v-if="application.engagement_letter" buttonType="button"
                             buttonStyle="px-4 py-2 border border-blue text-blue rounded-md hover:bg-blue-50 transition-colors cursor-pointer"
                             @click="downloadEngagementLetter(application.engagement_letter_url)">
                             <template #buttonLabel>
-                                <i class="fas fa-download mr-2"></i>Download Letter
+                                {{ $t('memberLoans.myLoanApplications.actions.downloadLetter') }}
                             </template>
                         </BaseButton>
                     </div>
@@ -125,15 +124,15 @@
 
         <!-- Empty State -->
         <div v-else class="text-center py-12">
-            <i class="fas fa-file-invoice-dollar text-6xl text-gray-300 mb-4"></i>
-            <h3 class="text-xl font-medium text-deepgray mb-2">No Loan Applications</h3>
-            <p class="text-lightgray mb-6">You haven't submitted any loan applications yet.</p>
+            
+            <h3 class="text-xl font-medium text-deepgray mb-2">{{ $t('memberLoans.myLoanApplications.emptyState.title') }}</h3>
+            <p class="text-lightgray mb-6">{{ $t('memberLoans.myLoanApplications.emptyState.description') }}</p>
 
             <RouterLink to="/loans/apply">
                 <BaseButton buttonType="button"
                     buttonStyle="bg-blue text-white px-6 py-3 rounded-md hover:bg-gray transition-colors cursor-pointer">
                     <template #buttonLabel>
-                        <i class="fas fa-plus mr-2"></i>Submit Your First Application
+                        {{ $t('memberLoans.myLoanApplications.actions.submitFirst') }}
                     </template>
                 </BaseButton>
             </RouterLink>

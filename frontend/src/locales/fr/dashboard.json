@@ -1,0 +1,25 @@
+{
+    "navbar": {
+        "welcome": "Bienvenue, {member}"
+    },
+    "main": {
+        "accountSummary": "Résumé du compte",
+        "accountBalance": "Solde du compte",
+        "loanTotal": "Total des prêts",
+        "balance": "Solde",
+        "recentTransactions": "Transactions récentes",
+        "showTransactions": "Afficher les transactions de :",
+        "noTransactions": "Aucune transaction trouvée",
+        "nothingFound": "Aucune transaction trouvée pour les {period}",
+        "selectTimePeriod": "Essayez de sélectionner une période différente ci-dessus",
+        "transactionPeriod": "{totalTransactions} transactions trouvée pour {period} ",
+        "period": {
+            "last7Days": "7 derniers jours",
+            "last30Days": "30 derniers jours",
+            "last3Months": "3 derniers mois",
+            "last6Months": "6 derniers mois",
+            "lastYear": "l'année dernière",
+            "allTime": "toute la période"
+        }
+    }
+}

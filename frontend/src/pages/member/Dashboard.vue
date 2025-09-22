@@ -2,31 +2,31 @@
     <main class="p-7">
         <!--Account Summary-->
         <section class="mb-14">
-            <h1 class="text-black font-medium text-3xl mb-4">Account Summary</h1>
+            <h1 class="text-black font-medium text-3xl mb-4">{{ $t('dashboard.main.accountSummary') }}</h1>
             <div class="flex flex-col md:flex-row gap-3 md:gap-5">
-                <Card :cardContent="formatAmount(memberData.member.balance)" cardLabel="Account Balance"
+                <Card :cardContent="formatAmount(memberData.member.balance)" :cardLabel="$t('dashboard.main.accountBalance')"
                     bgColor="bg-gray" textColor="text-white" />
 
-                <Card cardContent="0" cardLabel="Loan Total" bgColor="bg-blue shadow-lg" textColor="text-black" />
-                <Card cardContent="0" cardLabel="Balance" bgColor="bg-black shadow-lg" textColor="text-white" />
+                <Card cardContent="0" :cardLabel="$t('dashboard.main.loanTotal')" bgColor="bg-blue shadow-lg" textColor="text-black" />
+                <Card cardContent="0" :cardLabel="$t('dashboard.main.balance')" bgColor="bg-black shadow-lg" textColor="text-white" />
             </div>
         </section>
 
         <section>
             <div class="block md:flex justify-between items-center mb-4">
-                <h1 class="text-black font-medium text-3xl">Recent Transactions</h1>
+                <h1 class="text-black font-medium text-3xl">{{ $t('dashboard.main.recentTransactions') }}</h1>
 
                 <!-- Time period selector -->
                 <div class="flex items-center space-x-2">
-                    <label for="timePeriod" class="text-xs md:text-sm font-medium text-gray-700">Show transactions from:</label>
+                    <label for="timePeriod" class="text-xs md:text-sm font-medium text-gray-700">{{ $t('dashboard.main.showTransactions') }}</label>
                     <select id="timePeriod" v-model="selectedTimePeriod"
                         class="px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm">
-                        <option value="7">Last 7 days</option>
-                        <option value="30">Last 30 days</option>
-                        <option value="90">Last 3 months</option>
-                        <option value="180">Last 6 months</option>
-                        <option value="365">Last year</option>
-                        <option value="all">All time</option>
+                        <option value="7">{{ $t('dashboard.main.period.last7Days') }}</option>
+                        <option value="30">{{ $t('dashboard.main.period.last30Days') }}</option>
+                        <option value="90">{{ $t('dashboard.main.period.last3Months') }}</option>
+                        <option value="180">{{ $t('dashboard.main.period.last6Months') }}</option>
+                        <option value="365">{{ $t('dashboard.main.period.lastYear') }}</option>
+                        <option value="all">{{ $t('dashboard.main.period.allTime') }}</option>
                     </select>
                 </div>
             </div>
@@ -45,12 +45,12 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                         </svg>
-                        <h3 class="mt-2 text-sm font-medium text-gray-900">No transactions found</h3>
+                        <h3 class="mt-2 text-sm font-medium text-gray-900">{{ $t('dashboard.main.noTransactions') }}</h3>
                         <p class="mt-1 text-sm text-gray-500">
-                            No transactions found for the {{ getTimePeriodLabel() }}.
+                            {{ $t('dashboard.main.nothingFound', { period: $t(getTimePeriodLabel()) }) }}
                         </p>
                         <p class="text-xs text-gray-400 mt-2">
-                            Try selecting a different time period above.
+                            {{ $t('dashboard.main.selectTimePeriod') }}
                         </p>
                     </div>
                 </div>
@@ -60,8 +60,9 @@
                     <div class="bg-gray-50 rounded-lg p-4 mb-4">
                         <div class="flex justify-between items-center text-sm">
                             <span class="text-gray-600">
-                                {{ filteredTransactions.length }} transaction{{ filteredTransactions.length !== 1 ? 's'
-                                : '' }} found for {{ getTimePeriodLabel() }}
+                               
+
+                                {{ $t('dashboard.main.transactionPeriod', { totalTransactions: filteredTransactions.length , period: $t(getTimePeriodLabel()) }) }}
                             </span>
                             <span class="font-medium text-gray-900" v-if="transactionTotal !== 0">
                                 Total: {{ formatAmount(Math.abs(transactionTotal)) }} FCFA
@@ -171,13 +172,13 @@ const handleTransactionPageChange = (page) => {
 // Helper function to get readable time period label
 const getTimePeriodLabel = () => {
     switch (selectedTimePeriod.value) {
-        case '7': return 'last 7 days'
-        case '30': return 'last 30 days'
-        case '90': return 'last 3 months'
-        case '180': return 'last 6 months'
-        case '365': return 'last year'
-        case 'all': return 'all time'
-        default: return 'selected period'
+        case '7': return 'dashboard.main.period.last7Days'
+        case '30': return 'dashboard.main.period.last30Days'
+        case '90': return 'dashboard.main.period.last3Months'
+        case '180': return 'dashboard.main.period.last6Months'
+        case '365': return 'dashboard.main.period.lastYear'
+        case 'all': return 'dashboard.main.period.allTime'
+        default: return 'dashboard.main.period.last30Days'
     }
 }
 

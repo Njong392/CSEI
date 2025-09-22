@@ -1,0 +1,29 @@
+{
+    "myLoanApplications": {
+        "title": "Mes demandes de prêt",
+        "trackStatus": "Suivez le statut de vos demandes de prêt",
+        "newApplication": "Nouvelle demande",
+        "errorLoading": "Erreur lors du chargement des demandes de prêt : {error}",
+        "application": {
+            "number": "Demande n°{id}",
+            "submittedOn": "Soumis le {date}",
+            "loanAmount": "Montant du prêt",
+            "duration": "Durée",
+            "months": "{months} mois",
+            "reviewedDate": "Date de révision",
+            "approved": "Félicitations ! Votre prêt a été approuvé. Notre équipe vous contactera pour le décaissement.",
+            "rejected": "Votre demande de prêt n'a pas été approuvée. Veuillez contacter le support pour plus d'informations.",
+            "requiresMoreInfo": "Des informations supplémentaires sont requises. Veuillez vérifier votre email ou contacter notre équipe de support.",
+            "inReview": "Votre demande est en cours d'examen. Vous serez informé dès qu'une décision sera prise."
+        },
+        "actions": {
+            "viewDetails": "Voir les détails",
+            "downloadLetter": "Télécharger la lettre",
+            "submitFirst": "Soumettre votre première demande"
+        },
+        "emptyState": {
+            "title": "Aucune demande de prêt",
+            "description": "Vous n'avez pas encore soumis de demande de prêt."
+        }
+    }
+}

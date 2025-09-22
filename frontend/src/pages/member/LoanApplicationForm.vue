@@ -1,8 +1,8 @@
 <template>
     <div class="max-w-4xl mx-auto p-6">
         <div class="mb-6">
-            <h1 class="text-3xl font-bold text-deepgray mb-2">Apply for a Loan</h1>
-            <p class="text-lightgray">Complete the form below to submit your loan application</p>
+            <h1 class="text-3xl font-bold text-deepgray mb-2">{{ $t('forms.loanForm.title') }}</h1>
+            <p class="text-lightgray">{{ $t('forms.loanForm.subtitle') }}</p>
         </div>
 
         <!-- Success Message -->
@@ -10,9 +10,9 @@
             <div class="flex items-center">
 
                 <div>
-                    <p class="text-green-800 font-medium">Loan application submitted successfully!</p>
-                    <p class="text-green-700 text-sm">Application ID: {{ applicationId }}</p>
-                    <p class="text-green-700 text-sm">You will receive an email confirmation shortly.</p>
+                    <p class="text-green-800 font-medium">{{ $t('forms.loanForm.success') }}</p>
+                    <p class="text-green-700 text-sm">{{ $t('forms.loanForm.applicationId', { id: applicationId }) }}</p>
+                    <p class="text-green-700 text-sm">{{ $t('forms.loanForm.confirmation') }}</p>
                 </div>
             </div>
         </div>
@@ -21,17 +21,17 @@
             <!-- Loan Details Section -->
             <div class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
-                    <h2 class="text-xl font-semibold text-deepgray">Loan Details</h2>
+                    <h2 class="text-xl font-semibold text-deepgray">{{ $t('forms.loanForm.loanDetails') }}</h2>
                 </div>
                 <div class="p-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <!-- Loan Amount -->
                         <div>
                             <label class="block text-sm font-medium text-deepgray mb-2">
-                                Loan Amount <span class="text-red-500">*</span>
+                                {{ $t('forms.loanForm.loanAmount') }}<span class="text-red-500">*</span>
                             </label>
                             <div class="relative">
-                                <BaseInput inputType="number" inputPlaceholder="Enter loan amount"
+                                <BaseInput inputType="number" :inputPlaceholder="$t('forms.loanForm.loanAmountPlaceholder')"
                                     inputStyle="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                     v-model:inputValue="form.amount" @input="clearError" />
                                 <span class="absolute right-3 top-2 text-sm text-gray-500">FCFA</span>
@@ -41,13 +41,13 @@
                         <!-- Loan Duration -->
                         <div>
                             <label class="block text-sm font-medium text-deepgray mb-2">
-                                Duration <span class="text-red-500">*</span>
+                                {{ $t('forms.loanForm.duration') }} <span class="text-red-500">*</span>
                             </label>
                             <select v-model="form.duration"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 @change="clearError">
                                 <option v-for="option in loanDurationList" :key="option.value" :value="option.value">
-                                    {{ option.label }}
+                                    {{ $t(option.label) }}
                                 </option>
                             </select>
                         </div>
@@ -55,13 +55,13 @@
                         <!--Grace period-->
                         <div>
                             <label class="block text-sm font-medium text-deepgray mb-2">
-                                Grace Period <span class="text-red-500">*</span>
+                                {{ $t('forms.loanForm.gracePeriod') }} <span class="text-red-500">*</span>
                             </label>
                             <select v-model="form.gracePeriod"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 @change="clearError">
                                 <option v-for="option in gracePeriodList" :key="option.value" :value="option.value">
-                                    {{ option.label }}
+                                    {{ $t(option.label) }}
                                 </option>
                             </select>
                         </div>
@@ -69,13 +69,13 @@
                         <!--Loan type-->
                         <div>
                             <label class="block text-sm font-medium text-deepgray mb-2">
-                                Loan Type <span class="text-red-500">*</span>
+                                {{ $t('forms.loanForm.loanType') }} <span class="text-red-500">*</span>
                             </label>
                             <select v-model="form.loanType"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 @change="clearError">
                                 <option v-for="option in loanTypeList" :key="option.value" :value="option.value">
-                                    {{ option.label }}
+                                    {{ $t(option.label) }}
                                 </option>
                             </select>
                         </div>
@@ -87,20 +87,20 @@
             <!-- Project Information Section -->
             <div class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
-                    <h2 class="text-xl font-semibold text-deepgray">Project Information</h2>
+                    <h2 class="text-xl font-semibold text-deepgray">{{ $t('forms.loanForm.projectInfo') }}</h2>
                 </div>
                 <div class="p-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                         <!-- Legal Form -->
                         <div>
                             <label class="block text-sm font-medium text-deepgray mb-2">
-                                Legal Form of Business <span class="text-red-500">*</span>
+                                {{ $t('forms.loanForm.legalForm') }} <span class="text-red-500">*</span>
                             </label>
                             <select v-model="form.legalForm"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 @change="clearError">
                                 <option v-for="option in legalFormList" :key="option.value" :value="option.value">
-                                    {{ option.label }}
+                                    {{ $t(option.label) }}
                                 </option>
                             </select>
                         </div>
@@ -108,13 +108,13 @@
                         <!-- Business Sector -->
                         <div>
                             <label class="block text-sm font-medium text-deepgray mb-2">
-                                Business Sector <span class="text-red-500">*</span>
+                                {{ $t('forms.loanForm.businessSector') }} <span class="text-red-500">*</span>
                             </label>
                             <select v-model="form.businessSector"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 @change="clearError">
                                 <option v-for="option in businessSectorList" :key="option.value" :value="option.value">
-                                    {{ option.label }}
+                                    {{ $t(option.label) }}
                                 </option>
                             </select>
                         </div>
@@ -122,13 +122,13 @@
                         <!-- Experience -->
                         <div>
                             <label class="block text-sm font-medium text-deepgray mb-2">
-                                Experience in Activity <span class="text-red-500">*</span>
+                                {{ $t('forms.loanForm.experienceYears') }} <span class="text-red-500">*</span>
                             </label>
                             <select v-model="form.experienceYears"
                                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 @change="clearError">
                                 <option v-for="option in experienceYearsList" :key="option.value" :value="option.value">
-                                    {{ option.label }}
+                                    {{ $t(option.label) }}
                                 </option>
                             </select>
                         </div>
@@ -141,15 +141,15 @@
             <!-- Engagement Letter Section -->
             <div class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
-                    <h2 class="text-xl font-semibold text-deepgray">Engagement Letter</h2>
+                    <h2 class="text-xl font-semibold text-deepgray">{{ $t('forms.loanForm.engagementLetter') }}</h2>
                 </div>
                 <div class="p-6">
                     <div class="mb-4">
                         <label class="block text-sm font-medium text-deepgray mb-2">
-                            Upload Engagement Letter <span class="text-red-500">*</span>
+                            {{ $t('forms.loanForm.uploadEngagementLetter') }} <span class="text-red-500">*</span>
                         </label>
                         <p class="text-sm text-lightgray mb-3">
-                            Upload a document outlining your loan purpose and repayment plan
+                            {{ $t('forms.loanForm.engagementLetterDesc') }}
                         </p>
 
                         <!-- File Upload Area -->
@@ -162,8 +162,8 @@
 
                             <div v-if="!selectedFile">
 
-                                <p class="text-lg font-medium text-deepgray">Drop your file here or click to browse</p>
-                                <p class="text-sm text-lightgray">PDF, DOC, DOCX up to 10MB</p>
+                                <p class="text-lg font-medium text-deepgray">{{ $t('forms.loanForm.dropOrBrowse') }}</p>
+                                <p class="text-sm text-lightgray">{{ $t('forms.loanForm.fileHint') }}</p>
                             </div>
 
                             <div v-else class="flex items-center justify-center gap-3">
@@ -174,7 +174,7 @@
                                 </div>
                                 <button type="button" @click.stop="removeFile"
                                     class="text-red-500 hover:text-red-700 text-xs">
-                                    Remove
+                                    {{ $t('forms.loanForm.remove') }}
                                 </button>
                             </div>
                         </div>
@@ -182,7 +182,7 @@
                         <!-- Upload Progress -->
                         <div v-if="uploadProgress > 0 && uploadProgress < 100" class="mt-3">
                             <div class="flex justify-between text-sm text-lightgray mb-1">
-                                <span>Uploading...</span>
+                                <span>{{ $t('forms.loanForm.uploading') }}</span>
                                 <span>{{ uploadProgress }}%</span>
                             </div>
                             <div class="w-full bg-gray-200 rounded-full h-2">
@@ -197,34 +197,34 @@
             <!-- Guarantors Section -->
             <div class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
-                    <h2 class="text-xl font-semibold text-deepgray">Guarantors (Optional)</h2>
+                    <h2 class="text-xl font-semibold text-deepgray">{{ $t('forms.loanForm.guarantors') }}</h2>
                 </div>
                 <div class="p-6">
                     <p class="text-sm text-lightgray mb-4">
-                        Add members who can guarantee your loan application
+                        {{ $t('forms.loanForm.guarantorsDesc') }}
                     </p>
 
                     <div v-for="(guarantor, index) in form.guarantors" :key="index"
                         class="mb-4 p-4 border border-gray-200 rounded-lg">
                         <div class="flex justify-between items-center mb-3">
-                            <h4 class="font-medium text-deepgray">Guarantor {{ index + 1 }}</h4>
+                            <h4 class="font-medium text-deepgray">{{ $t('forms.loanForm.guarantor', { number: index + 1 }) }}</h4>
                             <BaseButton buttonType="button" @click="removeGuarantor(index)"
                                 buttonStyle="text-red-500 hover:text-red-700 cursor-pointer">
-                                <template #buttonLabel>Remove</template>
+                                <template #buttonLabel>{{ $t('forms.loanForm.remove') }}</template>
                             </BaseButton>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-medium text-deepgray mb-1">Member ID</label>
-                                <BaseInput inputType="text" inputPlaceholder="Enter member ID"
+                                <label class="block text-sm font-medium text-deepgray mb-1">{{ $t('forms.loanForm.memberId') }}</label>
+                                <BaseInput inputType="text" :inputPlaceholder="$t('forms.loanForm.memberIdPlaceholder')"
                                     inputStyle="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                     v-model:inputValue="guarantor.guarantor_id" />
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-deepgray mb-1">Committed Amount</label>
+                                <label class="block text-sm font-medium text-deepgray mb-1">{{ $t('forms.loanForm.committedAmount') }}</label>
                                 <div class="relative">
-                                    <BaseInput inputType="number" inputPlaceholder="Enter amount"
+                                    <BaseInput inputType="number" :inputPlaceholder="$t('forms.loanForm.committedAmountPlaceholder')"
                                         inputStyle="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                         v-model:inputValue="guarantor.committed_amount" />
                                     <span class="absolute right-3 top-2 text-sm text-gray-500">FCFA</span>
@@ -237,7 +237,7 @@
                         buttonStyle="px-4 py-2 border border-blue text-blue rounded-md hover:bg-blue-50 transition-colors cursor-pointer"
                         @click="addGuarantor">
                         <template #buttonLabel>
-                            Add Guarantor
+                            {{ $t('forms.loanForm.addGuarantor') }}
                         </template>
                     </BaseButton>
                 </div>
@@ -253,7 +253,7 @@
                 <BaseButton buttonType="button"
                     buttonStyle="px-4 py-2 border border-gray-300 rounded-md text-deepgray hover:bg-gray-50 transition-colors cursor-pointer"
                     @click="resetForm">
-                    <template #buttonLabel>Reset Form</template>
+                    <template #buttonLabel>{{ $t('forms.loanForm.reset') }}</template>
                 </BaseButton>
 
                 <BaseButton buttonType="submit"
@@ -261,9 +261,9 @@
                     :disabled="isLoading">
                     <template #buttonLabel>
                         <span v-if="isLoading">
-                            Submitting...
+                            {{ $t('forms.loanForm.submitting') }}
                         </span>
-                        <span v-else>Submit Application</span>
+                        <span v-else>{{ $t('forms.loanForm.submit') }}</span>
                     </template>
                 </BaseButton>
             </div>
@@ -279,10 +279,12 @@ import fetchWithCookies from '@/utils/fetchWrapper'
 import checkRequiredFields from '@/utils/validation'
 import { uploadFileWithProgress, validateFile, formatFileSize } from '@/utils/fileUpload'
 import tableConfig from '@/config/tableConfig'
+import { useI18n } from 'vue-i18n'
 
 
 const baseUrl = `${import.meta.env.VITE_API_URL}/loans`
 const uploadUrl = `${import.meta.env.VITE_API_URL}/loans/upload-engagement-letter`
+const { t } = useI18n()
 
 const form = ref({
     amount: '',
@@ -414,12 +416,12 @@ const handleSubmit = async (event) => {
         const missing = checkRequiredFields(form.value, requiredFields)
 
         if (missing.length > 0) {
-            error.value = 'Please fill in all required fields'
+            error.value = t('forms.loanForm.errors.required')
             return
         }
 
         if (!selectedFile.value) {
-            error.value = 'Please upload an engagement letter'
+            error.value = t('forms.loanForm.errors.engagementLetter')
             return
         }
 

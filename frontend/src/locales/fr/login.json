@@ -1,0 +1,12 @@
+{
+    "welcome": "Bon retour",
+    "greeting": "Connectez-vous à votre compte pour continuer à gérer votre profil et accéder aux ressources.",
+    "message":"Connectez-vous à votre compte",
+    "userPlaceholder": "Entrez le code utilisateur unique",
+    "passwordPlaceholder": "Entrez le mot de passe",
+    "loginPrompt": "Se connecter",
+    "forgotPassword": "Mot de passe oublié?",
+    "codeLabel": "Code unique",
+    "passwordLabel": "Mot de passe",
+    "emptyFields": "Veuillez remplir tous les champs"
+}

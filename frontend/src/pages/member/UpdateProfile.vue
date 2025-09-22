@@ -1,15 +1,15 @@
 <template>
     <div class="max-w-4xl mx-auto p-6">
         <div class="mb-6">
-            <h1 class="text-3xl font-bold text-deepgray mb-2">My Profile</h1>
-            <p class="text-lightgray">Update your personal information and settings</p>
+            <h1 class="text-3xl font-bold text-deepgray mb-2">{{ $t('forms.updateForm.pageTitle') }}</h1>
+            <p class="text-lightgray">{{ $t('forms.updateForm.pageSubtitle') }}</p>
         </div>
 
         <!-- Success Message -->
         <div v-if="isSuccess" class="bg-green-50 border border-green-200 rounded-md p-4 mb-6">
             <div class="flex items-center">
-                <i class="fas fa-check-circle text-green-400 mr-2"></i>
-                <p class="text-green-800 font-medium">Profile updated successfully!</p>
+               
+                <p class="text-green-800 font-medium">{{ $t('forms.updateForm.success') }}</p>
             </div>
         </div>
 
@@ -17,7 +17,7 @@
             <!-- Profile Picture Section -->
             <div class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
-                    <h2 class="text-xl font-semibold text-deepgray">Profile Picture</h2>
+                    <h2 class="text-xl font-semibold text-deepgray">{{ $t('forms.updateForm.profilePicture') }}</h2>
                 </div>
                 <div class="p-6">
                     <div class="flex items-center space-x-6">
@@ -28,7 +28,7 @@
                                 <img v-if="profilePictureUrl || form.profile_picture_url"
                                     :src="profilePictureUrl || form.profile_picture_url" alt="Profile picture"
                                     class="w-full h-full object-cover" />
-                                <i v-else class="fas fa-user text-gray-400 text-2xl"></i>
+                               
                             </div>
                         </div>
 
@@ -44,10 +44,10 @@
                                     @change="handlePictureFileSelect" class="hidden" />
 
                                 <div v-if="!selectedPicture">
-                                    <i class="fas fa-camera text-gray-400 text-xl mb-2"></i>
-                                    <p class="text-sm font-medium text-deepgray">Drop your photo here or click to browse
+                                    
+                                    <p class="text-sm font-medium text-deepgray">{{ $t('forms.updateForm.dropPhoto') }}
                                     </p>
-                                    <p class="text-xs text-lightgray">JPEG, PNG, GIF, WebP up to 5MB</p>
+                                    <p class="text-xs text-lightgray">{{ $t('forms.updateForm.photoHint') }}</p>
                                 </div>
 
                                 <div v-else class="flex items-center justify-center gap-3">
@@ -57,7 +57,7 @@
                                     </div>
                                     <button type="button" @click.stop="removePicture"
                                         class="text-red-500 hover:text-red-700 text-xs">
-                                        Remove
+                                        {{ $t('forms.updateForm.remove') }}
                                     </button>
                                 </div>
                             </div>
@@ -65,7 +65,7 @@
                             <!-- Upload Progress -->
                             <div v-if="pictureUploadProgress > 0 && pictureUploadProgress < 100" class="mt-3">
                                 <div class="flex justify-between text-sm text-lightgray mb-1">
-                                    <span>Uploading...</span>
+                                    <span>{{ $t('forms.updateForm.uploading') }}</span>
                                     <span>{{ pictureUploadProgress }}%</span>
                                 </div>
                                 <div class="w-full bg-gray-200 rounded-full h-2">
@@ -81,46 +81,46 @@
             <!-- Personal Information Section -->
             <div class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
-                    <h2 class="text-xl font-semibold text-deepgray">Personal Information</h2>
+                    <h2 class="text-xl font-semibold text-deepgray">{{ $t('forms.updateForm.personalInfo') }}</h2>
                 </div>
                 <div class="p-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <!-- Full Name -->
                         <div>
-                            <label class="block text-sm font-medium text-deepgray mb-2">Full Name</label>
-                            <BaseInput inputType="text" inputPlaceholder="Enter your full name"
+                            <label class="block text-sm font-medium text-deepgray mb-2">{{ $t('forms.updateForm.fullName') }}</label>
+                            <BaseInput inputType="text" :inputPlaceholder="$t('forms.updateForm.fullNamePlaceholder')"
                                 inputStyle="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 v-model:inputValue="form.member_name" @input="clearError" />
                         </div>
 
                         <!-- Email -->
                         <div>
-                            <label class="block text-sm font-medium text-deepgray mb-2">Email</label>
-                            <BaseInput inputType="email" inputPlaceholder="Enter your email"
+                            <label class="block text-sm font-medium text-deepgray mb-2">{{ $t('forms.updateForm.email') }}</label>
+                            <BaseInput inputType="email" :inputPlaceholder="$t('forms.updateForm.emailPlaceholder')"
                                 inputStyle="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 v-model:inputValue="form.email" @input="clearError" />
                         </div>
 
                         <!-- Primary Phone -->
                         <div>
-                            <label class="block text-sm font-medium text-deepgray mb-2">Primary Phone</label>
-                            <BaseInput inputType="tel" inputPlaceholder="Enter primary phone"
+                            <label class="block text-sm font-medium text-deepgray mb-2">{{ $t('forms.updateForm.primaryPhone') }}</label>
+                            <BaseInput inputType="tel" :inputPlaceholder="$t('forms.updateForm.primaryPhonePlaceholder')"
                                 inputStyle="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 v-model:inputValue="form.first_telephone_line" @input="clearError" />
                         </div>
 
                         <!-- Secondary Phone -->
                         <div>
-                            <label class="block text-sm font-medium text-deepgray mb-2">Secondary Phone</label>
-                            <BaseInput inputType="tel" inputPlaceholder="Enter secondary phone"
+                            <label class="block text-sm font-medium text-deepgray mb-2">{{ $t('forms.updateForm.secondaryPhone') }}</label>
+                            <BaseInput inputType="tel" :inputPlaceholder="$t('forms.updateForm.secondaryPhonePlaceholder')"
                                 inputStyle="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 v-model:inputValue="form.second_telephone_line" @input="clearError" />
                         </div>
 
                         <!-- Telegram -->
                         <div>
-                            <label class="block text-sm font-medium text-deepgray mb-2">Telegram Contact</label>
-                            <BaseInput inputType="text" inputPlaceholder="@username"
+                            <label class="block text-sm font-medium text-deepgray mb-2">{{ $t('forms.updateForm.telegram') }}</label>
+                            <BaseInput inputType="text" :inputPlaceholder="$t('forms.updateForm.telegramPlaceholder')"
                                 inputStyle="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 v-model:inputValue="form.telegram_contact" @input="clearError" />
                         </div>
@@ -131,38 +131,38 @@
             <!-- Address Section -->
             <div class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
-                    <h2 class="text-xl font-semibold text-deepgray">Address Information</h2>
+                    <h2 class="text-xl font-semibold text-deepgray">{{ $t('forms.updateForm.addressInfo') }}</h2>
                 </div>
                 <div class="p-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <!-- Address Line 1 -->
                         <div class="md:col-span-2">
-                            <label class="block text-sm font-medium text-deepgray mb-2">Address Line 1</label>
-                            <BaseInput inputType="text" inputPlaceholder="Enter address line 1"
+                            <label class="block text-sm font-medium text-deepgray mb-2">{{ $t('forms.updateForm.address1') }}</label>
+                            <BaseInput inputType="text" :inputPlaceholder="$t('forms.updateForm.address1Placeholder')"
                                 inputStyle="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 v-model:inputValue="form.first_address_line" @input="clearError" />
                         </div>
 
                         <!-- Address Line 2 -->
                         <div class="md:col-span-2">
-                            <label class="block text-sm font-medium text-deepgray mb-2">Address Line 2</label>
-                            <BaseInput inputType="text" inputPlaceholder="Enter address line 2"
+                            <label class="block text-sm font-medium text-deepgray mb-2">{{ $t('forms.updateForm.address2') }}</label>
+                            <BaseInput inputType="text" :inputPlaceholder="$t('forms.updateForm.address2Placeholder')"
                                 inputStyle="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 v-model:inputValue="form.second_address_line" @input="clearError" />
                         </div>
 
                         <!-- City -->
                         <div>
-                            <label class="block text-sm font-medium text-deepgray mb-2">City</label>
-                            <BaseInput inputType="text" inputPlaceholder="Enter city"
+                            <label class="block text-sm font-medium text-deepgray mb-2">{{ $t('forms.updateForm.city') }}</label>
+                            <BaseInput inputType="text" :inputPlaceholder="$t('forms.updateForm.cityPlaceholder')"
                                 inputStyle="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 v-model:inputValue="form.city" @input="clearError" />
                         </div>
 
                         <!-- Country -->
                         <div>
-                            <label class="block text-sm font-medium text-deepgray mb-2">Country</label>
-                            <BaseInput inputType="text" inputPlaceholder="Enter country"
+                            <label class="block text-sm font-medium text-deepgray mb-2">{{ $t('forms.updateForm.country') }}</label>
+                            <BaseInput inputType="text" :inputPlaceholder="$t('forms.updateForm.countryPlaceholder')"
                                 inputStyle="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 v-model:inputValue="form.country" @input="clearError" />
                         </div>
@@ -173,30 +173,30 @@
             <!-- Emergency Contact Section -->
             <div class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
-                    <h2 class="text-xl font-semibold text-deepgray">Emergency Contact</h2>
+                    <h2 class="text-xl font-semibold text-deepgray">{{ $t('forms.updateForm.emergencyContact') }}</h2>
                 </div>
                 <div class="p-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <!-- Emergency Contact Name -->
                         <div>
-                            <label class="block text-sm font-medium text-deepgray mb-2">Emergency Contact Name</label>
-                            <BaseInput inputType="text" inputPlaceholder="Enter emergency contact name"
+                            <label class="block text-sm font-medium text-deepgray mb-2">{{ $t('forms.updateForm.emergencyContactName') }}</label>
+                            <BaseInput inputType="text" :inputPlaceholder="$t('forms.updateForm.emergencyContactNamePlaceholder')"
                                 inputStyle="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 v-model:inputValue="form.emergency_contact" @input="clearError" />
                         </div>
 
                         <!-- Emergency Phone -->
                         <div>
-                            <label class="block text-sm font-medium text-deepgray mb-2">Emergency Phone</label>
-                            <BaseInput inputType="tel" inputPlaceholder="Enter emergency phone"
+                            <label class="block text-sm font-medium text-deepgray mb-2">{{ $t('forms.updateForm.emergencyPhone') }}</label>
+                            <BaseInput inputType="tel" :inputPlaceholder="$t('forms.updateForm.emergencyPhonePlaceholder')"
                                 inputStyle="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 v-model:inputValue="form.emergency_phonenumber" @input="clearError" />
                         </div>
 
                         <!-- Emergency Email -->
                         <div class="md:col-span-2">
-                            <label class="block text-sm font-medium text-deepgray mb-2">Emergency Email</label>
-                            <BaseInput inputType="email" inputPlaceholder="Enter emergency email"
+                            <label class="block text-sm font-medium text-deepgray mb-2">{{ $t('forms.updateForm.emergencyEmail') }}</label>
+                            <BaseInput inputType="email" :inputPlaceholder="$t('forms.updateForm.emergencyEmailPlaceholder')"
                                 inputStyle="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                                 v-model:inputValue="form.emergency_email" @input="clearError" />
                         </div>
@@ -214,7 +214,7 @@
                 <BaseButton buttonType="button"
                     buttonStyle="px-4 py-2 border border-gray-300 rounded-md text-deepgray hover:bg-gray-50 transition-colors cursor-pointer"
                     @click="loadProfile">
-                    <template #buttonLabel>Reset</template>
+                    <template #buttonLabel>{{ $t('forms.updateForm.reset') }}</template>
                 </BaseButton>
 
                 <BaseButton buttonType="button"
@@ -222,9 +222,9 @@
                     :disabled="isLoading" @click="updateProfile">
                     <template #buttonLabel>
                         <span v-if="isLoading">
-                            <i class="fas fa-spinner fa-spin mr-2"></i>Updating...
+                            {{ $t('forms.updateForm.updating') }}
                         </span>
-                        <span v-else>Update Profile</span>
+                        <span v-else>{{ $t('forms.updateForm.update') }}</span>
                     </template>
                 </BaseButton>
             </div>
@@ -239,10 +239,12 @@ import BaseButton from '@/components/base/BaseButton.vue'
 import fetchWithCookies from '@/utils/fetchWrapper'
 import { useMemberStore } from '@/stores/MemberData'
 import { formatFileSize, uploadFileWithProgress } from '@/utils/fileUpload'
+import { useI18n } from 'vue-i18n'
 
 const baseUrl = `${import.meta.env.VITE_API_URL}/members`
 const profilePictureUploadUrl = `${baseUrl}/upload-profile-picture`
 const memberData = useMemberStore()
+const { t } = useI18n()
 
 const form = ref({
     member_name: '',
@@ -332,12 +334,12 @@ const validateAndSetPicture = (file) => {
     const maxSize = 5 * 1024 * 1024 // 5MB
 
     if (!allowedTypes.includes(file.type)) {
-        error.value = "Please upload a valid image file (JPEG, PNG, GIF, WebP)"
+        error.value = t("forms.updateForm.errorImageType")
         return
     }
 
     if (file.size > maxSize) {
-        error.value = "Image size must be less than 5MB"
+        error.value = t("forms.updateForm.errorImageSize")
         return
     }
 

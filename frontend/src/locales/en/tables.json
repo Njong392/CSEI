@@ -1,0 +1,92 @@
+{
+    "dashboardTransactions": {
+        "columns": {
+            "description": "Description",
+            "docNumber": "Document Number",
+            "openAmount": "Open Amount",
+            "postingDate": "Posting Date"
+        }
+    },
+    "biographyTable": {
+        "title": "Biography",
+        "columns": {
+            "memberName": "Member Name",
+            "memberId": "Member ID",
+            "telephone": "Telephone",
+            "accountBalance": "Account Balance"
+        }
+    },
+    "prospectTable": {
+        "title": "Prospect Applications",
+        "statusFilter": {
+            "all": "All Status",
+            "pending": "Pending",
+            "inReview": "In Review",
+            "approved": "Approved",
+            "rejected": "Rejected",
+            "requiresInfo": "Requires More Info"
+        },
+        "columns": {
+            "prospectName": "Name",
+            "prospectEmail": "Email",
+            "phone": "Phone",
+            "monthlyCommitment": "Monthly Commitment",
+            "prospectStatus": "Status",
+            "applicationDate": "Application Date",
+            "actions": "Actions"
+        },
+        "errorStates": {
+            "noResults": "No prospects found",
+            "adjust": "Try adjusting your search or filter criteria"
+        },
+        "buttonLabels":{
+            "view": "View Details",
+            "search": "Search prospects..."
+        }
+    },
+    "loanApplicationTable": {
+        "title": "Loan Applications",
+        "loanStats": {
+            "totalApplications": "Total Applications",
+            "pendingReview": "Pending Review",
+            "approved": "Approved",
+            "totalApproved": "Total Approved Amount"
+        },
+        "statusFilter": {
+            "all": "All Status",
+            "pending": "Pending",
+            "inReview": "Under Review",
+            "approved": "Approved",
+            "rejected": "Rejected",
+            "requiresInfo": "Requires More Info"
+        },
+        "amountsFilter": {
+            "all": "All Amounts",
+            "under500k": "Under 500k FCFA",
+            "500k-1M": "500k - 1M FCFA",
+            "1M-5M": "1M - 5M FCFA",
+            "Over5M": "Above 5M FCFA"
+        },
+        "columns": {
+            "applicationID": "Application ID",
+            "applicant": "Applicant",
+            "amount": "Amount",
+            "duration": "Duration",
+            "status": "Status",
+            "submitted": "Submitted",
+            "reviewedDate": "Reviewed",
+            "actions": "Actions"
+        },
+
+        "errorStates": {
+            "noLoan": "No loan applications found",
+            "adjust": "Try adjusting your search or filter criteria"
+        },
+
+        "buttonLabels":{
+            "view": "View",
+            "review": "Review",
+            "search": "Search applications..."
+        }
+    }
+}

@@ -1,7 +1,7 @@
 <template>
     <main class="mt-4 p-5">
         <div class="mb-6">
-            <h1 class="text-black font-medium text-3xl mb-4">Prospect Applications</h1>
+            <h1 class="text-black font-medium text-3xl mb-4">{{ $t('tables.prospectTable.title') }}</h1>
 
             <!-- Filters and Search -->
             <div class="block md:flex justify-between items-center mb-6">
@@ -10,14 +10,14 @@
                     <select v-model="selectedStatus"
                         class="bg-powder text-sm px-4 py-3 rounded-sm shadow-lg outline-none border border-gray-300">
                         <option v-for="option in statusOptions" :key="option.value" :value="option.value">
-                            {{ option.label }}
+                            {{ $t(option.label) }}
                         </option>
                     </select>
                 </div>
 
                 <div class="flex gap-4 items-center mt-4 md:mt-0">
                     <!-- Search Input -->
-                    <BaseInput inputType="text" inputPlaceholder="Search prospects..."
+                    <BaseInput inputType="text" :inputPlaceholder="$t('tables.prospectTable.buttonLabels.search')"
                         inputStyle="bg-powder text-sm px-4 py-3 rounded-full shadow-lg outline-none w-80"
                         :inputValue="searchQuery" @update:inputValue="searchQuery = $event" />
 
@@ -63,7 +63,7 @@
                             <BaseButton buttonType="button"
                                 buttonStyle="bg-blue text-white px-3 py-1 rounded text-sm transition-colors cursor-pointer"
                                 @click="viewProspect(prospect.prospectId)">
-                                <template #buttonLabel>View Details</template>
+                                <template #buttonLabel>{{ $t('tables.prospectTable.buttonLabels.view') }}</template>
                             </BaseButton>
                         </td>
                     </tr>
@@ -73,8 +73,8 @@
             <!-- Empty State -->
             <div v-if="filteredProspects.length === 0" class="text-center py-8">
 
-                <p class="text-lg text-lightgray">No prospects found</p>
-                <p class="text-sm text-gray">Try adjusting your search or filter criteria</p>
+                <p class="text-lg text-lightgray">{{ $t('tables.prospectTable.errorStates.noResults') }}</p>
+                <p class="text-sm text-gray">{{ $t('tables.prospectTable.errorStates.adjust') }}</p>
             </div>
         </div>
 

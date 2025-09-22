@@ -1,0 +1,26 @@
+{
+    "navbar":{
+        "welcome": "Welcome, {member}"
+    },
+    "main":{
+        "accountSummary": "Account Summary",
+        "accountBalance": "Account Balance",
+        "loanTotal": "Loan Total",
+        "balance": "Balance",
+        "recentTransactions": "Recent Transactions",
+        "showTransactions": "Show transactions from:",
+        "noTransactions": "No transactions found",
+        "nothingFound": "No transactions found for the {period}",
+        "selectTimePeriod": "Try selecting a different time period above",
+        "transactionsFound": "{totalTransactions} transactions found for {period} ",
+        "period": {
+            "last7Days": "last 7 days",
+            "last30Days": "last 30 days",
+            "last3Months": "last 3 months",
+            "last6Months": "last 6 months",
+            "lastYear": "last year",
+            "allTime": "all time"
+            
+        }
+    }
+}

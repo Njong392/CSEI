@@ -1,5 +1,6 @@
 <template>
     <main class="mt-4 p-4">
+        <h1 class="text-black font-medium text-3xl mb-4">{{ $t('tables.biographyTable.title') }}</h1>
         <BiographyRibbon :currentViewIndex="currentViewIndex" :tableViews="tableViews" :onToggleView="toggleView"
             :searchQuery="searchQuery" @update:searchQuery="handleSearch" />
 
