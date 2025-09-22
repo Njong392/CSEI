@@ -1,0 +1,13 @@
+{
+    "dashboardLabel": "Dashboard",
+    "biographyLabel": "Biography",
+    "prospectLabel": "Prospects",
+    "loanLabel": "Loans",
+    "loanApplicationLabel": "Loan Applications",
+    "logoutLabel": "Logout",
+    "copyLink": "Click to copy referral link",
+    "email": "Email",
+    "phoneNumber": "Phone number",
+    "accountStatus": "Account status",
+    "downloadLetter": "Download Account Statement"
+}

@@ -1,7 +1,7 @@
 <template>
     <main class="mt-4 p-5">
         <div class="mb-6">
-            <h1 class="text-black font-medium text-3xl mb-4">Loan Applications</h1>
+            <h1 class="text-black font-medium text-3xl mb-4">{{ $t('tables.loanApplicationTable.title') }}</h1>
 
             <!-- Statistics Cards -->
             <div v-if="stats" class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
@@ -9,7 +9,8 @@
                     <div class="flex items-center">
                         <i class="fas fa-file-invoice text-2xl text-blue mr-3"></i>
                         <div>
-                            <p class="text-sm text-lightgray">Total Applications</p>
+                            <p class="text-sm text-lightgray">{{
+                                $t('tables.loanApplicationTable.loanStats.totalApplications') }}</p>
                             <p class="text-2xl font-bold text-deepgray">{{ stats.total_applications || 0 }}</p>
                         </div>
                     </div>
@@ -19,7 +20,8 @@
                     <div class="flex items-center">
 
                         <div>
-                            <p class="text-sm text-lightgray">Pending Review</p>
+                            <p class="text-sm text-lightgray">{{
+                                $t('tables.loanApplicationTable.loanStats.pendingReview') }}</p>
                             <p class="text-2xl font-bold text-deepgray">{{ (stats.pending || 0) + (stats.under_review ||
                                 0) }}</p>
                         </div>
@@ -30,7 +32,8 @@
                     <div class="flex items-center">
 
                         <div>
-                            <p class="text-sm text-lightgray">Approved</p>
+                            <p class="text-sm text-lightgray">{{ $t('tables.loanApplicationTable.loanStats.approved') }}
+                            </p>
                             <p class="text-2xl font-bold text-deepgray">{{ stats.approved || 0 }}</p>
                         </div>
                     </div>
@@ -40,7 +43,8 @@
                     <div class="flex items-center">
 
                         <div>
-                            <p class="text-sm text-lightgray">Total Approved Amount</p>
+                            <p class="text-sm text-lightgray">{{
+                                $t('tables.loanApplicationTable.loanStats.totalApproved') }}</p>
                             <p class="text-lg font-bold text-deepgray">
                                 {{ formatAmount(stats.total_approved_amount || 0) }}
                                 <span class="text-sm font-normal">FCFA</span>
@@ -56,28 +60,24 @@
                     <!-- Status Filter -->
                     <select v-model="selectedStatus"
                         class="bg-powder text-sm px-4 py-3 rounded-sm shadow-lg outline-none border border-gray-300">
-                        <option value="all">All Status</option>
-                        <option value="pending">Pending</option>
-                        <option value="in-review">Under Review</option>
-                        <option value="approved">Approved</option>
-                        <option value="rejected">Rejected</option>
-                        <option value="requires more info">Requires More Info</option>
+
+                        <option v-for="option in statusOptions" :key="option.value" :value="option.value">
+                            {{ $t(option.label) }}
+                        </option>
                     </select>
 
                     <!-- Amount Range Filter -->
                     <select v-model="selectedAmountRange"
-                        class="bg-powder text-sm px-4 py-3 rounded-sm shadow-lg outline-none border border-gray-300 mt-2 md:mt-0"> 
-                        <option value="all">All Amounts</option>
-                        <option value="0-500000">Under 500K FCFA</option>
-                        <option value="500000-1000000">500K - 1M FCFA</option>
-                        <option value="1000000-5000000">1M - 5M FCFA</option>
-                        <option value="5000000+">Above 5M FCFA</option>
+                        class="bg-powder text-sm px-4 py-3 rounded-sm shadow-lg outline-none border border-gray-300 mt-2 md:mt-0">
+                        <option v-for="option in amountOptions" :key="option.value" :value="option.value">
+                            {{ $t(option.label) }}
+                        </option>
                     </select>
                 </div>
 
                 <div class="flex gap-4 items-center mt-4 md:mt-0">
                     <!-- Search Input -->
-                    <BaseInput inputType="text" inputPlaceholder="Search applications..."
+                    <BaseInput inputType="text" :inputPlaceholder="$t('tables.loanApplicationTable.buttonLabels.search')"
                         inputStyle="bg-powder text-sm px-4 py-3 rounded-full shadow-lg outline-none w-80"
                         v-model:inputValue="searchQuery" />
                 </div>
@@ -128,7 +128,7 @@
                                 <BaseButton buttonType="button"
                                     buttonStyle="bg-blue text-white px-3 py-1 rounded text-sm transition-colors cursor-pointer"
                                     @click="viewApplication(application.loan_application_id)">
-                                    <template #buttonLabel>View</template>
+                                    <template #buttonLabel>{{ $t('tables.loanApplicationTable.buttonLabels.view') }}</template>
                                 </BaseButton>
 
                                 <BaseButton
@@ -136,7 +136,7 @@
                                     buttonType="button"
                                     buttonStyle="bg-green-600 text-white px-3 py-1 rounded text-sm transition-colors cursor-pointer"
                                     @click="openReviewModal(application)">
-                                    <template #buttonLabel>Review</template>
+                                    <template #buttonLabel>{{ $t('tables.loanApplicationTable.buttonLabels.review') }}</template>
                                 </BaseButton>
                             </div>
                         </td>
@@ -145,10 +145,10 @@
             </BaseTable>
 
             <!-- Empty State -->
-            <div v-if="filteredApplications.length === 0" class="text-center py-8">
-                <i class="fas fa-file-invoice-dollar text-6xl text-gray-300 mb-4"></i>
-                <p class="text-lg text-lightgray">No loan applications found</p>
-                <p class="text-sm text-gray">Try adjusting your search or filter criteria</p>
+            <div v-if="filteredApplications.length === 0" class="flex flex-col items-center">
+                
+                <p class="text-lg text-lightgray">{{ $t('tables.loanApplicationTable.errorStates.noLoan') }}</p>
+                <p class="text-sm text-gray">{{ $t('tables.loanApplicationTable.errorStates.adjust') }}</p>
             </div>
         </div>
 
@@ -194,6 +194,9 @@ const currentPage = ref(1)
 const itemsPerPage = 10
 
 const tableColumns = tableConfig.loanApplications.columns
+const statusOptions = tableConfig.prospectApplications.statusOptions
+const amountOptions = tableConfig.loanApplications.amountOptions
+
 
 const filteredApplications = computed(() => {
     let filtered = applications.value
@@ -299,5 +302,6 @@ const reviewApplication = async ({ status, comments }) => {
 
 onMounted(() => {
     fetchApplications()
+    
 })
 </script>

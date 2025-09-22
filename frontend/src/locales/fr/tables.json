@@ -1,0 +1,90 @@
+{
+    "dashboardTransactions": {
+        "columns": {
+            "description": "Description",
+            "docNumber": "Numéro de document",
+            "openAmount": "Montant ouvert",
+            "postingDate": "Date de publication"
+        }
+    },
+    "biographyTable": {
+        "title": "Biographie",
+        "columns": {
+            "memberName": "Nom du membre",
+            "memberId": "ID",
+            "telephone": "Téléphone",
+            "accountBalance": "Solde du compte"
+        }
+    },
+    "prospectTable": {
+        "title": "Demandes de prospect",
+        "statusFilter": {
+            "all": "Tous les statuts",
+            "pending": "En attente",
+            "inReview": "En cours d'examen",
+            "approved": "Approuvé",
+            "rejected": "Rejeté",
+            "requiresInfo": "Informations requises"
+        },
+        "columns": {
+            "prospectName": "Nom",
+            "prospectEmail": "Email",
+            "phone": "Téléphone",
+            "monthlyCommitment": "Engagement mensuel",
+            "prospectStatus": "Statut",
+            "applicationDate": "Date de candidature",
+            "actions": "Actions"
+        },
+        "errorStates": {
+            "noResults": "Aucun prospect trouvé",
+            "adjust": "Essayez d'ajuster vos critères de recherche ou de filtre"
+        },
+        "buttonLabels":{
+            "view": "Voir les détails",
+            "search": "Rechercher des prospects..."
+        }
+    },
+    "loanApplicationTable": {
+        "title": "Demandes de prêt",
+        "loanStats": {
+            "totalApplications": "Total des demandes",
+            "pendingReview": "En attente d'examen",
+            "approved": "Approuvé",
+            "totalApproved": "Montant total approuvé"
+        },
+        "statusFilter": {
+            "all": "Tous les statuts",
+            "pending": "En attente",
+            "inReview": "En cours d'examen",
+            "approved": "Approuvé",
+            "rejected": "Rejeté",
+            "requiresInfo": "Informations requises"
+        },
+        "amountsFilter": {
+            "all": "Tous les montants",
+            "under500k": "Moins de 500k FCFA",
+            "500k-1M": "500k - 1M FCFA",
+            "1M-5M": "1M - 5M FCFA",
+            "Over5M": "Plus de 5M FCFA"
+        },
+        "columns": {
+            "applicationID": "ID",
+            "applicant": "Demandeur",
+            "amount": "Montant",
+            "duration": "Durée",
+            "status": "Statut",
+            "submitted": "Soumis",
+            "reviewedDate": "Examiné",
+            "actions": "Actions"
+        },
+        "errorStates": {
+            "noLoan": "Aucune demande de prêt trouvée",
+            "adjust": "Essayez d'ajuster vos critères de recherche ou de filtre"
+        },
+        "buttonLabels": {
+            "view": "Voir",
+            "review": "Examiner",
+            "search": "Rechercher"
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "prospectApplicationModal": {
+        "title": "Mettre à jour le statut du prospect",
+        "subtitle": "Mise à jour du statut pour",
+        "newStatus": "Nouveau statut",
+        "commentLabel": "Commentaire",
+        "commentPlaceholder": "Fournissez un commentaire pour ce changement de statut...",
+        "commentPrompt": "Ce commentaire sera inclus dans la notification par email envoyée au prospect.",
+        "cancelButton": "Annuler",
+        "submitButton": "Mettre à jour le statut"
+    },
+    "loanApplicationModal": {
+        "applicant": "Demandeur",
+        "engagementLetterDoc": "Document de lettre d'engagement",
+        "viewDoc": "Voir le document",
+        "title": "Examiner la demande de prêt",
+        "commentLabel": "Commentaires de l'examen",
+        "commentPlaceholder": "Fournissez des commentaires détaillés sur votre décision",
+        "commentPrompt": "Ces commentaires seront inclus dans la notification par email envoyée au demandeur"
+    }
+}

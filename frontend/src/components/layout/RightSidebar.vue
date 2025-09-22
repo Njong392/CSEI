@@ -21,11 +21,11 @@
             <div>
                 <div v-for="rightMenuDetail in rightMenuDetails" :key="rightMenuDetail.label" class="mb-2 md:mb-3">
                     <div class="flex flex-col">
-                        <div v-if="rightMenuDetail.label === 'Click to copy referral link'">
+                        <div v-if="rightMenuDetail.label === 'sidebar.copyLink'">
                             <span class="flex items-center gap-1 text-gray">
                                 <font-awesome-icon :icon="rightMenuDetail.icon" class="text-xs"
                                     :class="rightMenuDetail?.iconStyle" />
-                                <h1 class="text-xs md:text-sm">{{ rightMenuDetail.label }}</h1>
+                                <h1 class="text-xs md:text-sm">{{ $t(rightMenuDetail.label) }}</h1>
                             </span>
                             <h2 :class="rightMenuDetail.class"
                                 class="cursor-pointer text-xs md:text-sm break-all hover:bg-gray-100 p-1 rounded transition-colors"
@@ -38,7 +38,7 @@
                             <span class="flex items-center gap-1 text-gray">
                                 <font-awesome-icon :icon="rightMenuDetail.icon" class="text-xs"
                                     :class="rightMenuDetail?.iconStyle" />
-                                <h1 class="text-xs md:text-sm">{{ rightMenuDetail.label }}</h1>
+                                <h1 class="text-xs md:text-sm">{{ $t(rightMenuDetail.label) }}</h1>
                             </span>
                             <h2 :class="rightMenuDetail?.class" class="text-sm md:text-base">
                                 {{ rightMenuDetail.data }}
@@ -59,7 +59,7 @@
                         icon="fa-solid fa-spinner" class="text-blue text-xs animate-spin" />
                     <font-awesome-icon v-else :icon="rightMenuAction.icon" class="text-gray text-xs flex-shrink-0" />
 
-                    <span class="text-xs md:text-sm">{{ rightMenuAction.label }}</span>
+                    <span class="text-xs md:text-sm">{{ $t(rightMenuAction.label) }}</span>
                 </div>
             </div>
         </section>

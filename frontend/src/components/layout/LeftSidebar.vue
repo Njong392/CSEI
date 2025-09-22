@@ -27,7 +27,7 @@
                                     <font-awesome-icon :icon="sidebarLink.icon" />
                                 </span>
                                 <span class="text-sm lg:text-lg overflow-hidden whitespace-nowrap text-ellipsis max-w-full">
-                                    {{ sidebarLink.label }}
+                                    {{ $t(sidebarLink.label) }}
                                 </span>
                             </div>
                         </RouterLink>
@@ -46,7 +46,7 @@
                             <font-awesome-icon :icon="sidebarFooterLink.icon" />
                         </span>
                         <span class="text-sm lg:text-lg">
-                            {{ sidebarFooterLink.label }}
+                            {{ $t(sidebarFooterLink.label) }}
                         </span>
                     </button>
                     <!--Log out prompt box-->

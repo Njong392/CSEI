@@ -3,35 +3,20 @@
         <!-- Header -->
         <div class="mb-6">
             <button @click="goBack" class="flex items-center text-blue hover:text-blue-600 mb-4 transition-colors">
-                <i class="fas fa-arrow-left mr-2"></i>
-                Back to Applications
+                <
+                {{ $t('detailPages.loanDetailView.backToApplications') }}
             </button>
 
             <div class="flex justify-between items-start">
                 <div>
-                    <h1 class="text-3xl font-bold text-deepgray mb-2">Loan Application Details</h1>
-                    <p class="text-lightgray">Application #{{ route.params.id }}</p>
+                    <h1 class="text-3xl font-bold text-deepgray mb-2">{{ $t('detailPages.loanDetailView.pageTitle') }}</h1>
+                    <p class="text-lightgray">{{ $t('detailPages.loanDetailView.applicationNumber', { id: route.params.id }) }}</p>
                 </div>
 
                 <div v-if="application" class="flex items-center gap-4">
                     <StatusBadge :status="application.status" size="large" />
-                    <BaseButton
-                        v-if="isAdmin && (application.status === 'pending' || application.status === 'in-review')"
-                        buttonType="button"
-                        buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer"
-                        @click="showReviewModal = true">
-                        <template #buttonLabel>Review Application</template>
-                    </BaseButton>
+                   
                 </div>
-            </div>
-        </div>
-
-        <!-- Success Message -->
-        <div v-if="updateSuccess" class="bg-green-50 border border-green-200 rounded-md p-4 mb-6">
-            <div class="flex items-center">
-                <i class="fas fa-check-circle text-green-400 mr-2"></i>
-                <p class="text-green-800">Application status updated successfully! Email notification sent to applicant.
-                </p>
             </div>
         </div>
 
@@ -43,8 +28,8 @@
         <!-- Error State -->
         <div v-else-if="error" class="bg-red-50 border border-red-200 rounded-md p-4">
             <div class="flex items-center">
-                <i class="fas fa-exclamation-circle text-red-400 mr-2"></i>
-                <p class="text-red-800">Error loading application details: {{ error }}</p>
+                
+                <p class="text-red-800">{{ $t('detailPages.loanDetailView.errorLoading', {error: error}) }}</p>
             </div>
         </div>
 
@@ -53,24 +38,24 @@
             <!-- Application Information Section -->
             <div class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
-                    <h2 class="text-xl font-semibold text-deepgray">Application Information</h2>
+                    <h2 class="text-xl font-semibold text-deepgray">{{ $t('detailPages.loanDetailView.applicationInfo') }}</h2>
                 </div>
                 <div class="p-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Application ID</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{ $t('detailPages.loanDetailView.applicationID') }}</label>
                             <p class="text-lg font-semibold text-deepgray">{{ application.loan_application_id }}</p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Status</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{ $t('detailPages.loanDetailView.status') }}</label>
                             <StatusBadge :status="application.status" />
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Submitted Date</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{ $t('detailPages.loanDetailView.submittedDate') }}</label>
                             <p class="text-deepgray">{{ formatDate(application.submitted_at) }}</p>
                         </div>
                         <div v-if="application.reviewed_at">
-                            <label class="block text-sm font-medium text-lightgray mb-1">Reviewed Date</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{ $t('detailPages.loanDetailView.reviewedDate') }}</label>
                             <p class="text-deepgray">{{ formatDate(application.reviewed_at) }}</p>
                         </div>
                     </div>
@@ -80,24 +65,24 @@
             <!-- Applicant Information Section -->
             <div class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
-                    <h2 class="text-xl font-semibold text-deepgray">Applicant Information</h2>
+                    <h2 class="text-xl font-semibold text-deepgray">{{ $t('detailPages.loanDetailView.applicantInfo') }}</h2>
                 </div>
                 <div class="p-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Name</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{ $t('detailPages.loanDetailView.name') }}</label>
                             <p class="text-lg font-semibold text-deepgray">{{ application.applicant_name }}</p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Member ID</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{ $t('detailPages.loanDetailView.memberID') }}</label>
                             <p class="text-deepgray">{{ application.applicant_id }}</p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Email</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{ $t('detailPages.loanDetailView.email') }}</label>
                             <p class="text-deepgray">{{ application.applicant_email }}</p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Phone</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{ $t('detailPages.loanDetailView.phone') }}</label>
                             <p class="text-deepgray">{{ application.applicant_phone }}</p>
                         </div>
                     </div>
@@ -107,20 +92,20 @@
             <!-- Loan Details Section -->
             <div class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
-                    <h2 class="text-xl font-semibold text-deepgray">Loan Details</h2>
+                    <h2 class="text-xl font-semibold text-deepgray">{{ $t('detailPages.loanDetailView.loanDetails') }}</h2>
                 </div>
                 <div class="p-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Requested Amount</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{ $t('detailPages.loanDetailView.requestedAmount') }}</label>
                             <p class="text-2xl font-bold text-deepgray">
                                 {{ formatAmount(application.amount) }}
                                 <span class="text-sm font-normal text-lightgray">FCFA</span>
                             </p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Duration</label>
-                            <p class="text-lg font-semibold text-deepgray">{{ application.duration }} months</p>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{ $t('detailPages.loanDetailView.duration') }}</label>
+                            <p class="text-lg font-semibold text-deepgray">{{ application.duration }} {{ $t('detailPages.loanDetailView.months') }}</p>
                         </div>
                     </div>
                 </div>
@@ -129,20 +114,20 @@
             <!-- Engagement Letter Section -->
             <div v-if="application.engagement_letter" class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
-                    <h2 class="text-xl font-semibold text-deepgray">Engagement Letter</h2>
+                    <h2 class="text-xl font-semibold text-deepgray">{{ $t('detailPages.loanDetailView.engagementLetter') }}</h2>
                 </div>
                 <div class="p-6">
                     <div class="flex items-center gap-4 p-4 bg-blue-50 rounded-lg">
                         <i class="fas fa-file-pdf text-3xl text-red-500"></i>
                         <div class="flex-1">
-                            <p class="font-medium text-deepgray">Engagement Letter Document</p>
-                            <p class="text-sm text-lightgray">Contains loan purpose and repayment plan</p>
+                            <p class="font-medium text-deepgray">{{ $t('detailPages.loanDetailView.engagementLetterDoc') }}</p>
+                            <p class="text-sm text-lightgray">{{ $t('detailPages.loanDetailView.engagementLetterDesc') }}</p>
                         </div>
                         <BaseButton buttonType="button"
                             buttonStyle="px-4 py-2 border border-blue text-blue rounded-md hover:bg-blue-50 transition-colors cursor-pointer"
                             @click="viewEngagementLetter">
                             <template #buttonLabel>
-                                <i class="fas fa-external-link-alt mr-2"></i>View Document
+                                {{ $t('detailPages.loanDetailView.viewDocument') }}
                             </template>
                         </BaseButton>
                     </div>
@@ -152,7 +137,7 @@
             <!-- Guarantors Section -->
             <div v-if="application.guarantors && application.guarantors.length > 0" class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
-                    <h2 class="text-xl font-semibold text-deepgray">Guarantors</h2>
+                    <h2 class="text-xl font-semibold text-deepgray">{{ $t('detailPages.loanDetailView.guarantors') }}</h2>
                 </div>
                 <div class="p-6">
                     <div class="space-y-4">
@@ -161,11 +146,11 @@
                             <div class="flex justify-between items-start">
                                 <div>
                                     <h4 class="font-medium text-deepgray">{{ guarantor.guarantor_name }}</h4>
-                                    <p class="text-sm text-lightgray">ID: {{ guarantor.guarantor_id }}</p>
+                                    <p class="text-sm text-lightgray">{{ $t('detailPages.loanDetailView.guarantorID') }}: {{ guarantor.guarantor_id }}</p>
                                     <p class="text-sm text-lightgray">Email: {{ guarantor.guarantor_email }}</p>
                                 </div>
                                 <div class="text-right">
-                                    <p class="text-sm text-lightgray">Committed Amount</p>
+                                    <p class="text-sm text-lightgray">{{ $t('detailPages.loanDetailView.committedAmount') }}</p>
                                     <p class="text-lg font-semibold text-deepgray">
                                         {{ formatAmount(guarantor.committed_amount) }} FCFA
                                     </p>
@@ -181,24 +166,17 @@
                 <BaseButton buttonType="button"
                     buttonStyle="px-4 py-2 border border-gray-300 rounded-md text-deepgray hover:bg-gray-50 transition-colors cursor-pointer"
                     @click="goBack">
-                    <template #buttonLabel>Back to List</template>
+                    <template #buttonLabel>{{ $t('detailPages.loanDetailView.backToList') }}</template>
                 </BaseButton>
 
                 <BaseButton v-if="application.engagement_letter" buttonType="button"
                     buttonStyle="px-4 py-2 border border-blue text-blue rounded-md hover:bg-blue-50 transition-colors cursor-pointer"
                     @click="viewEngagementLetter">
                     <template #buttonLabel>
-                        Download Letter
+                        {{ $t('detailPages.loanDetailView.downloadLetter') }}
                     </template>
                 </BaseButton>
 
-                <BaseButton
-                    v-if="isAdmin && (application.status === 'pending' || application.status === 'in-review')"
-                    buttonType="button"
-                    buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer"
-                    @click="showReviewModal = true">
-                    <template #buttonLabel>Review Application</template>
-                </BaseButton>
             </div>
         </div>
 

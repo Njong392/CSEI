@@ -1,0 +1,149 @@
+{
+    "backToLoans": "Retour aux demandes de prêt",
+    "header": {
+        "reviewTitle": "Examen de la demande de prêt",
+        "applicationNumber": "Demande n°{id}",
+        "updateButton": "Mettre à jour"
+    },
+    "status": {
+        "updatedSuccess": "Statut de la demande mis à jour avec succès ! Notification envoyée par email au demandeur.",
+        "errorLoading": "Erreur lors du chargement des détails de la demande : {error}"
+    },
+    "summary": {
+        "title": "Résumé de la demande",
+        "applicationID": "ID de la demande",
+        "currentStatus": "Statut actuel",
+        "submittedDate": "Date de soumission",
+        "lastReviewed": "Dernière révision"
+    },
+    "loanDetails": {
+        "title": "Détails du prêt",
+        "requestedAmount": "Montant demandé",
+        "duration": "Durée",
+        "months": "mois",
+        "gracePeriod": "Période de grâce",
+        "quickAssessment": "Évaluation rapide",
+        "monthlyPayment": "Paiement mensuel",
+        "riskLevel": "Niveau de risque",
+        "category": "Catégorie"
+    },
+    "engagementLetter": {
+        "title": "Lettre d'engagement",
+        "purposePlan": "But du prêt et plan de remboursement",
+        "reviewPurpose": "Examinez le but détaillé du prêt et la stratégie de remboursement proposée par le demandeur",
+        "openDocument": "Ouvrir le document"
+    },
+    "guarantors": {
+        "title": "Garants ({count})",
+        "guarantorID": "ID : {id}",
+        "guarantorEmail": "{email}",
+        "committedAmount": "Montant engagé",
+        "totalGuaranteed": "Montant total garanti :",
+        "coveragePercentage": "Pourcentage de couverture :"
+    },
+    "applicantDetails": {
+        "title": "Détails du demandeur",
+        "email": "{email}",
+        "phone": "{phone}"
+    },
+    "financialStanding": {
+        "title": "Situation financière",
+        "legalForm": "Forme juridique",
+        "businessSector": "Secteur d'activité",
+        "experience": "Expérience dans l'activité",
+        "years": "ans"
+    },
+    "quickActions": {
+        "title": "Actions rapides",
+        "quickApprove": "Approbation rapide",
+        "quickReject": "Rejet rapide",
+        "detailedReview": "Examen détaillé",
+        "downloadLetter": "Télécharger la lettre"
+    },
+    "reviewHistory": {
+        "title": "Historique des révisions",
+        "byReviewer": "par {reviewer}"
+    },
+    "riskLevels": {
+        "Low": "Faible",
+        "Medium": "Moyen",
+        "High": "Élevé"
+    },
+    "categories": {
+        "Personal": "Personnel",
+        "Business": "Entreprise",
+        "Corporate": "Société"
+    },
+    "alerts": {
+        "noEngagementLetter": "Aucune lettre d'engagement disponible pour cette demande.",
+        "documentUnavailable": "Accès au document indisponible. Veuillez actualiser la page et réessayer."
+    }, "loanDetailView": {
+        "backToApplications": "Retour aux demandes",
+        "pageTitle": "Détails de la demande de prêt",
+        "applicationNumber": "Demande n° {id}",
+        "reviewButton": "Examiner la demande",
+        "updateSuccess": "Statut de la demande mis à jour avec succès ! Notification envoyée par email au demandeur.",
+        "errorLoading": "Erreur lors du chargement des détails de la demande : {error}",
+        "applicationInfo": "Informations sur la demande",
+        "applicationID": "ID de la demande",
+        "status": "Statut",
+        "submittedDate": "Date de soumission",
+        "reviewedDate": "Date de révision",
+        "applicantInfo": "Informations sur le demandeur",
+        "name": "Nom",
+        "memberID": "ID du membre",
+        "email": "Email",
+        "phone": "Téléphone",
+        "loanDetails": "Détails du prêt",
+        "requestedAmount": "Montant demandé",
+        "duration": "Durée",
+        "months": "mois",
+        "engagementLetter": "Lettre d'engagement",
+        "engagementLetterDoc": "Document de lettre d'engagement",
+        "engagementLetterDesc": "Contient le but du prêt et le plan de remboursement",
+        "viewDocument": "Voir le document",
+        "guarantors": "Garants",
+        "guarantorID": "ID",
+        "committedAmount": "Montant engagé",
+        "backToList": "Retour à la liste",
+        "downloadLetter": "Télécharger la lettre",
+        "noEngagementLetter": "Aucune lettre d'engagement disponible pour cette demande.",
+        "documentUnavailable": "Accès au document indisponible. Veuillez actualiser la page et réessayer."
+    },"prospectDetailView": {
+        "backToApplications": "Retour aux demandes",
+        "pageTitle": "Détails de la demande de prospect",
+        "pagesubTitle": "Examiner et gérer le statut de la demande de prospect",
+        "buttonLabel": "Mettre à jour le statut",
+        "errorLoading": "Erreur lors du chargement des détails de la demande : {error}",
+        "applicationInfo": "Informations personnelles",
+        "prospectName": "Nom complet",
+        "email": "Email",
+        "telegram": "Telegram",
+        "DOB": "Date de naissance",
+        "phone": "Téléphone principal",
+        "secondaryPhone": "Téléphone secondaire",
+        "addressInfo": "Informations d'adresse",
+        "addressLine1": "Adresse ligne 1",
+        "addressLine2": "Adresse ligne 2",
+        "country": "Pays",
+        "city": "Ville",
+        "emergencyContact": "Contact d'urgence",
+        "contactName": "Nom du contact",
+        "emergencyEmail": "Email d'urgence",
+        "emergencyPhone": "Numéro de téléphone d'urgence",
+        "financialInfo": "Informations financières",
+        "monthlyCommitment": "Engagement mensuel",
+        "referrerID": "ID du référent",
+        "documents": "Documents",
+        "documentsTitle": "Carte d'identité nationale et frais d'admission",
+        "documentsSubtitle": "Vérifiez la carte d'identité nationale et les documents de frais d'admission du candidat",
+        "nationalIdLabel": "Ouvrir la carte d'identité",
+        "admissionFeesLabel": "Ouvrir les frais d'admission",
+        "applicationStatus": "Statut de la demande",
+        "status": "Statut actuel",
+        "termsAgreed": "Conditions acceptées",
+        "applicationDate": "Date de la demande",
+        "backToList": "Retour à la liste",
+        "updateStatus": "Mettre à jour le statut"
+    }
+}

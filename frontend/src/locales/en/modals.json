@@ -1,0 +1,22 @@
+{
+    "prospectApplicationModal": {
+        "title": "Update Prospect Status",
+        "subtitle": "Updating status for",
+        "newStatus": "New Status",
+        "commentLabel": "Comment",
+        "commentPlaceholder": "Provide a comment for this status change...",
+        "commentPrompt": "This comment will be included in the email notification sent to the prospect.",
+        "cancelButton": "Cancel",
+        "submitButton": "Update Status"
+        },
+    "loanApplicationModal": {
+        "applicant": "Applicant",
+        "engagementLetterDoc": "Engagement letter document",
+        "viewDoc": "View Document",
+        "title": "Review Loan Application",
+        "commentLabel": "Review Comments",
+        "commentPlaceholder": "Provide detailed comments about your decision",
+        "commentPrompt": "These comments will be included in the email notification sent to the applicant"
+    }
+   
+}

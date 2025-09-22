@@ -1,0 +1,29 @@
+{
+    "myLoanApplications": {
+        "title": "My Loan Applications",
+        "trackStatus": "Track the status of your loan applications",
+        "newApplication": "New Application",
+        "errorLoading": "Error loading loan applications: {error}",
+        "application": {
+            "number": "Application #{id}",
+            "submittedOn": "Submitted on {date}",
+            "loanAmount": "Loan Amount",
+            "duration": "Duration",
+            "months": "{months} months",
+            "reviewedDate": "Reviewed Date",
+            "approved": "Congratulations! Your loan has been approved. Our team will contact you for disbursement.",
+            "rejected": "Your loan application was not approved. Please contact support for more information.",
+            "requiresMoreInfo": "Additional information is required. Please check your email or contact our support team.",
+            "inReview": "Your application is being reviewed. You will be notified once a decision is made."
+        },
+        "actions": {
+            "viewDetails": "View Details",
+            "downloadLetter": "Download Letter",
+            "submitFirst": "Submit Your First Application"
+        },
+        "emptyState": {
+            "title": "No Loan Applications",
+            "description": "You haven't submitted any loan applications yet."
+        }
+    }
+}

@@ -10,29 +10,28 @@
                 class="flex items-center justify-center px-8 py-8 sm:px-12 lg:col-span-7 lg:px-16 lg:py-12 xl:col-span-6">
                 <div class="w-full max-w-2xl">
                     <h1 className="mt-6 text-2xl font-bold text-deepgray sm:text-3xl md:text-4xl">
-                        Apply to become a member
+                        {{ $t('forms.prospectForm.title') }}
                     </h1>
 
                     <p className="mt-2 leading-relaxed text-lightgray">
-                        Apply to become a member of the CSEI. After form submission, changes to the status of your
-                        application will be communicated to you via the email entered on this form.
+                       {{ $t('forms.prospectForm.subtitle') }}
                     </p>
 
                     <form class="mt-5 grid grid-cols-6 gap-6" @submit="handleSubmit">
                         <p class="col-span-6 text-sm text-red-500 mb-2">
-                            All fields marked <span class="font-bold">*</span> are obligatory
+                            {{ $t('forms.prospectForm.requiredNote') }}
                         </p>
                         <template v-for="field in fields" :key="field.model">
                             <div :class="field.class">
                                 <label :for="field.model" class="block font-medium text-deepgray">
-                                    {{ field.label }}
+                                    {{ $t(field.label) }}
                                     <span v-if="field.optional === false"
                                         class="text-red-500 align-super text-xs">*</span>
                                 </label>
                                 <template v-if="field.type === 'select'">
                                     <select :id="field.model" v-model="form[field.model]"
                                         class="mt-1 w-full border border-gray-400 bg-white text-sm text-deepgray shadow-sm p-2 rounded-sm">
-                                        <option value="" disabled>Select amount</option>
+                                        <option value="" disabled>{{ $t('forms.prospectForm.selectAmount') }}</option>
                                         <option v-for="option in field.options" :key="option.value"
                                             :value="option.value">
                                             {{ option.label }}
@@ -40,7 +39,7 @@
                                     </select>
                                 </template>
                                 <template v-else>
-                                    <BaseInput :inputType="field.type" :inputPlaceholder="field.placeholder"
+                                    <BaseInput :inputType="field.type" :inputPlaceholder="$t(field.placeholder)"
                                         inputStyle="mt-1 w-full border border-gray-400 bg-white text-sm text-deepgray shadow-sm p-2 rounded-sm"
                                         v-model="form[field.model]" @input="error = ''" />
                                 </template>
@@ -50,7 +49,7 @@
                         <!--ID Upload-->
                         <div class="col-span-6 md:col-span-3">
                             <label class="block font-medium text-deepgray mb-2">
-                                Upload National ID Card <span class="text-red-500">*</span>
+                                {{ $t('forms.prospectForm.uploadId') }} <span class="text-red-500">*</span>
                             </label>
                             <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue transition-colors cursor-pointer"
                                 :class="{ 'border-blue bg-blue-50': idDragOver }" @click="idFileInput.click()"
@@ -61,9 +60,9 @@
 
                                 <div v-if="!idFile">
 
-                                    <p class="text-lg font-medium text-deepgray">Drop your file here or click to browse
+                                    <p class="text-lg font-medium text-deepgray">{{ $t('forms.prospectForm.dropOrBrowse') }}
                                     </p>
-                                    <p class="text-sm text-lightgray">PDF, DOC, DOCX up to 10MB</p>
+                                    <p class="text-sm text-lightgray">{{ $t('forms.prospectForm.fileHint') }}</p>
                                 </div>
 
                                 <div v-else class="flex items-center justify-center gap-3">
@@ -74,7 +73,7 @@
                                     </div>
                                     <button type="button" @click.stop="removeIdFile"
                                         class="text-red-500 hover:text-red-700 text-xs">
-                                        Remove
+                                        {{ $t('forms.prospectForm.remove') }}
                                     </button>
                                 </div>
                             </div>
@@ -82,7 +81,7 @@
                             <!-- Upload Progress -->
                             <div v-if="idUploadProgress > 0 && idUploadProgress < 100" class="mt-3">
                                 <div class="flex justify-between text-sm text-lightgray mb-1">
-                                    <span>Uploading...</span>
+                                    <span>{{ $t('forms.prospectForm.uploading') }}</span>
                                     <span>{{ idUploadProgress }}%</span>
                                 </div>
                                 <div class="w-full bg-gray-200 rounded-full h-2">
@@ -95,7 +94,7 @@
                         <!--Admission Upload-->
                         <div class=" col-span-6 md:col-span-3">
                             <label class="block font-medium text-deepgray mb-2">
-                                Upload Proof of Admission Fees <span class="text-red-500">*</span>
+                                {{ $t('forms.prospectForm.uploadAdmission') }} <span class="text-red-500">*</span>
                             </label>
                             <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue transition-colors cursor-pointer"
                                 :class="{ 'border-blue bg-blue-50': admissionDragOver }"
@@ -106,9 +105,9 @@
 
                                 <div v-if="!admissionFile">
 
-                                    <p class="text-lg font-medium text-deepgray">Drop your file here or click to browse
+                                    <p class="text-lg font-medium text-deepgray">{{ $t('forms.prospectForm.dropOrBrowse') }}
                                     </p>
-                                    <p class="text-sm text-lightgray">PDF, DOC, DOCX up to 10MB</p>
+                                    <p class="text-sm text-lightgray">{{ $t('forms.prospectForm.fileHint') }}</p>
                                 </div>
 
                                 <div v-else class="flex items-center justify-center gap-3">
@@ -119,7 +118,7 @@
                                     </div>
                                     <button type="button" @click.stop="removeAdmissionFile"
                                         class="text-red-500 hover:text-red-700 text-xs">
-                                        Remove
+                                        {{ $t('forms.prospectForm.remove') }}
                                     </button>
                                 </div>
                             </div>
@@ -127,7 +126,7 @@
                             <!-- Upload Progress -->
                             <div v-if="admissionUploadProgress > 0 && admissionUploadProgress < 100" class="mt-3">
                                 <div class="flex justify-between text-sm text-lightgray mb-1">
-                                    <span>Uploading...</span>
+                                    <span>{{ $t('forms.prospectForm.uploading') }}</span>
                                     <span>{{ admissionUploadProgress }}%</span>
                                 </div>
                                 <div class="w-full bg-gray-200 rounded-full h-2">
@@ -143,21 +142,20 @@
                             <input type="checkbox" id="swornStatement" name="swornStatement" class="mr-2"
                                 v-model="form.swornStatement" />
                             <label for="swornStatement" class="font-medium">
-                                By applying to become a member, you agree to our terms and services
+                                {{ $t('forms.prospectForm.fields.swornStatement') }}
                                 <span class="text-red-500 align-super text-xs">*</span>
                             </label>
                         </div>
 
                         <p class="text-red-500 text-sm mb-2 col-span-6" v-if="error">{{ error }}</p>
-                        <p class="text-green-500 text-sm mb-2 col-span-6" v-if="isSuccess">Your application has been
-                            recorded. Please check your email for updates</p>
+                        <p class="text-green-500 text-sm mb-2 col-span-6" v-if="isSuccess">{{ $t('forms.prospectForm.success') }}</p>
                         <div class="col-span-6">
                             <BaseButton
                                 buttonStyle="inline-block shrink-0 rounded-md bg-blue px-12 py-3 text-sm font-medium transition cursor-pointer disabled:opacity-50"
                                 buttonType="submit" :disabled="isLoading">
                                 <template #buttonLabel>
                                     
-                                    Submit Application
+                                    {{ $t('forms.prospectForm.submit') }}
                                 </template>
                             </BaseButton>
                         </div>
@@ -177,6 +175,7 @@ import checkRequiredFields from '@/utils/validation'
 import fetchWithCookies from '@/utils/fetchWrapper'
 import { useRoute } from 'vue-router'
 import { formatFileSize, validateFile, uploadFileWithProgress } from '@/utils/fileUpload'
+import { useI18n } from 'vue-i18n'
 
 
 const form = ref({
@@ -218,6 +217,7 @@ const idFileInput = ref(null)
 const admissionFileInput = ref(null)
 const idUploadProgress = ref(0)
 const admissionUploadProgress = ref(0)
+const { t } = useI18n()
 
 
 const uploadFileToS3 = async (file, uploadUrl, progressCallback) => {
@@ -309,20 +309,20 @@ const handleSubmit = async (e) => {
         // Validate required fields
         const missing = checkRequiredFields(form.value, requiredFields)
         if (missing.length > 0) {
-            error.value = "Please fill in all required fields"
+            error.value = t('forms.prospectForm.errors.required')
             isLoading.value = false
             return
         }
 
         // Check if required files are uploaded
         if (!idFile.value) {
-            error.value = "Please upload your National ID Card"
+            error.value = t('forms.prospectForm.errors.idRequired')
             isLoading.value = false
             return
         }
 
         if (!admissionFile.value) {
-            error.value = "Please upload proof of admission fees"
+            error.value = t('forms.prospectForm.errors.admissionRequired')
             isLoading.value = false
             return
         }

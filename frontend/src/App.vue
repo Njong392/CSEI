@@ -1,26 +1,41 @@
 <template>
   <div v-if="auth.isAuthResolved">
+    <!-- Desktop Top Bar - Language Switcher -->
+    <!-- <div :class="['bg-white', isLayoutPage ? 'hidden lg:block': 'block']">
+      <div class="flex justify-end px-6 py-3">
+        <LanguageSwitcher v-model="locale" />
+      </div>
+    </div> -->
+    <div :class="['fixed top-4 right-4 z-50', isLayoutPage ? 'hidden lg:block': 'block']">
+      <LanguageSwitcher v-model="locale" />
+    </div>
+
     <div v-if="isLayoutPage" class="min-h-screen bg-powder">
+
       <!-- Mobile Header -->
       <div class="lg:hidden bg-columbia shadow-lg">
         <div class="flex justify-between items-center p-4">
           <!-- Mobile Logo -->
           <h1 class="text-blue font-bold text-2xl">CSEI</h1>
 
-          <!-- Mobile Menu Toggle -->
-          <button @click="toggleMobileSidebar"
-            class="text-blue p-2 rounded-lg hover:bg-blue hover:bg-opacity-10 transition-colors">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M4 6h16M4 12h16M4 18h16">
-              </path>
-            </svg>
-          </button>
+          <div class="flex items-center space-x-3">
+            <!-- Language Switcher -->
+            <LanguageSwitcher v-model="locale" />
+
+            <!-- Mobile Menu Toggle -->
+            <button @click="toggleMobileSidebar"
+              class="text-blue p-2 rounded-lg hover:bg-blue hover:bg-opacity-10 transition-colors">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                </path>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <!-- Mobile Navbar Content -->
         <div class="px-4 pb-4" v-if="memberData.member">
-          <h2 class="text-lg text-gray-700">Welcome, {{ memberData.member.member_name.split(' ')[0] }}</h2>
+          <h2 class="text-lg text-gray-700">{{ $t('dashboard.navbar.welcome', { member: memberData.member.member_name.split(' ')[0] }) }}</h2>
         </div>
       </div>
 
@@ -89,7 +104,8 @@
         <!-- Overlay -->
         <div class="fixed inset-0 z-50 bg-white opacity-75" @click="closeMobileRightSidebar"></div>
         <!-- Sidebar Content -->
-        <div class="fixed right-0 top-0 h-full w-80 bg-white shadow-xl z-50 transform transition-transform duration-300" @click.stop>
+        <div class="fixed right-0 top-0 h-full w-80 bg-white shadow-xl z-50 transform transition-transform duration-300"
+          @click.stop>
           <div class="flex justify-between items-center p-4">
             <h2 class="text-lg font-semibold">Profile</h2>
             <button @click="closeMobileRightSidebar" class="text-gray-500 hover:text-gray-700">
@@ -124,11 +140,14 @@ import { computed, onMounted, ref, onUnmounted, watch } from 'vue';
 import { useAuthStore } from './stores/UserAuth';
 import { useMemberStore } from './stores/MemberData';
 import DashboardSkeleton from './components/skeleton/DashboardSkeleton.vue';
+import { useI18n } from 'vue-i18n';
+import LanguageSwitcher from './components/base/LanguageSwitcher.vue';
 
 const route = useRoute()
 const isLayoutPage = computed(() => route.meta.requiresAuth);
 const auth = useAuthStore()
 const memberData = useMemberStore()
+const { locale } = useI18n()
 
 // Mobile sidebar state
 const isMobileSidebarOpen = ref(false)

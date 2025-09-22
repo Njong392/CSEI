@@ -5,7 +5,7 @@
                 <tr>
                     <template v-for="column in columns" key="column.key">
                         <th class="px-3 py-2 whitespace-nowrap font-semibold text-lg sticky top-0 z-10 bg-white">{{
-                            column.label }}</th>
+    $t(column.label) }}</th>
                     </template>
 
                 </tr>

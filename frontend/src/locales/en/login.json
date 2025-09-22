@@ -1,0 +1,12 @@
+{
+    "welcome": "Welcome back",
+    "greeting": "Log in to your account to continue managing your profile and accessing resources.",
+    "message":"Log in to your account",
+    "userPlaceholder": "Enter unique user code",
+    "passwordPlaceholder": "Enter password",
+    "loginPrompt": "Log in",
+    "forgotPassword": "Forgot password?",
+    "codeLabel": "Unique code",
+    "passwordLabel": "Password",
+    "emptyFields": "Please fill in all fields"
+}

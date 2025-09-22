@@ -1,0 +1,144 @@
+{
+    "backToLoans": "Back to Loan Applications",
+    "header": {
+        "reviewTitle": "Loan Application Review",
+        "applicationNumber": "Application No. {id}",
+        "updateButton": "Update Status"
+    },
+    "status": {
+        "updatedSuccess": "Application status updated successfully! Notification sent to applicant via email.",
+        "errorLoading": "Error loading application details: {error}"
+    },
+    "summary": {
+        "title": "Application Summary",
+        "applicationID": "Application ID",
+        "currentStatus": "Current Status",
+        "submittedDate": "Submitted Date",
+        "lastReviewed": "Last Reviewed"
+    },
+    "loanDetails": {
+        "title": "Loan Details",
+        "requestedAmount": "Requested Amount",
+        "duration": "Duration",
+        "months": "months",
+        "gracePeriod": "Grace Period",
+        "quickAssessment": "Quick Assessment",
+        "monthlyPayment": "Monthly Payment",
+        "riskLevel": "Risk Level",
+        "category": "Category"
+    },
+    "engagementLetter": {
+        "title": "Engagement Letter",
+        "purposePlan": "Loan Purpose & Repayment Plan",
+        "reviewPurpose": "Review the detailed loan purpose and proposed repayment strategy from the applicant",
+        "openDocument": "Open Document"
+    },
+    "guarantors": {
+        "title": "Guarantors ({count})",
+        "guarantorID": "ID: {id}",
+        "committedAmount": "Committed Amount",
+        "totalGuaranteed": "Total Guaranteed Amount:",
+        "coveragePercentage": "Coverage Percentage:"
+    },
+    "applicantDetails": {
+        "title": "Applicant Details"
+    },
+    "financialStanding": {
+        "title": "Financial Standing",
+        "legalForm": "Legal Form",
+        "businessSector": "Business Sector",
+        "experience": "Experience in Activity",
+        "years": "years"
+    },
+    "quickActions": {
+        "title": "Quick Actions",
+        "quickApprove": "Quick Approve",
+        "quickReject": "Quick Reject",
+        "detailedReview": "Detailed Review",
+        "downloadLetter": "Download Letter"
+    },
+    "reviewHistory": {
+        "title": "Review History",
+        "byReviewer": "by {reviewer}"
+    },
+    "riskLevels": {
+        "Low": "Low",
+        "Medium": "Medium",
+        "High": "High"
+    },
+    "categories": {
+        "Personal": "Personal",
+        "Business": "Business",
+        "Corporate": "Corporate"
+    },
+    "alerts": {
+        "noEngagementLetter": "No engagement letter available for this application.",
+        "documentUnavailable": "Document access unavailable. Please refresh the page and try again."
+    }, "loanDetailView": {
+        "backToApplications": "Back to Applications",
+        "pageTitle": "Loan Application Details",
+        "applicationNumber": "Application # {id}",
+        "errorLoading": "Error loading application details: {error}",
+        "applicationInfo": "Application Information",
+        "applicationID": "Application ID",
+        "status": "Status",
+        "submittedDate": "Submitted Date",
+        "reviewedDate": "Reviewed Date",
+        "applicantInfo": "Applicant Information",
+        "name": "Name",
+        "memberID": "Member ID",
+        "email": "Email",
+        "phone": "Phone",
+        "loanDetails": "Loan Details",
+        "requestedAmount": "Requested Amount",
+        "duration": "Duration",
+        "months": "months",
+        "engagementLetter": "Engagement Letter",
+        "engagementLetterDoc": "Engagement Letter Document",
+        "engagementLetterDesc": "Contains loan purpose and repayment plan",
+        "viewDocument": "View Document",
+        "guarantors": "Guarantors",
+        "guarantorID": "ID",
+        "committedAmount": "Committed Amount",
+        "backToList": "Back to List",
+        "downloadLetter": "Download Letter",
+        "noEngagementLetter": "No engagement letter available for this application.",
+        "documentUnavailable": "Document access unavailable. Please refresh the page and try again."
+    }, "prospectDetailView": {
+        "backToApplications": "Back to Applications",
+        "pageTitle": "Prospect Application Details",
+        "pagesubTitle": "Review and manage prospect application status",
+        "buttonLabel": "Update Status",
+        "errorLoading": "Error loading application details: {error}",
+        "applicationInfo": "Personal Information",
+        "prospectName": "Full Name",
+        "email": "Email",
+        "telegram": "Telegram",
+        "DOB": "Date of Birth",
+        "phone": "Primary Phone",
+        "secondaryPhone": "Secondary Phone",
+        "addressInfo": "Address Information",
+        "addressLine1": "Address Line 1",
+        "addressLine2": "Address Line 2",
+        "country": "Country",
+        "city": "City",
+        "emergencyContact": "Emergency Contact",
+        "contactName": "Contact Name",
+        "emergencyEmail": "Email",
+        "emergencyPhone": "Phone Number",
+        "financialInfo": "Financial Information",
+        "monthlyCommitment": "Monthly Commitment",
+        "referrerID": "Referrer ID",
+        "documents": "Documents",
+        "documentsTitle": "National ID and Admission Fees",
+        "documentsSubtitle": "Review the applicant's national ID and admission fee documents",
+        "nationalIdLabel": "Open National ID",
+        "admissionFeesLabel": "Open Admission Fees",
+        "applicationStatus": "Application Status",
+        "status": "Current Status",
+        "termsAgreed": "Terms Agreed",
+        "applicationDate": "Application Date",
+        "backToList": "Back to List",
+        "updateStatus": "Update Status"
+    }
+}

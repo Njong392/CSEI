@@ -1,0 +1,13 @@
+{
+    "dashboardLabel": "Tableau de bord",
+    "biographyLabel": "Biographie",
+    "prospectLabel": "Prospects",
+    "loanLabel": "Prêt",
+    "loanApplicationLabel": "Demandes de prêt",
+    "logoutLabel": "Déconnecter",
+    "copyLink": "Cliquez pour copier le lien de parrainage",
+    "email": "E-mail",
+    "phoneNumber": "Numéro de téléphone",
+    "accountStatus": "Statut de compte",
+    "downloadLetter": "Télécharger le relevé de compte"
+}

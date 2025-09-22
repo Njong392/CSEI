@@ -2,37 +2,37 @@
     <div v-if="isOpen" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
         <div class="bg-white rounded-lg p-6 w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-semibold text-deepgray">Review Loan Application</h3>
+                <h3 class="text-lg font-semibold text-deepgray">{{ $t('modals.loanApplicationModal.title') }}</h3>
 
             </div>
 
             <div v-if="application" class="mb-6">
                 <!-- Application Summary -->
                 <div class="bg-gray-50 rounded-lg p-4 mb-4">
-                    <h4 class="font-medium text-deepgray mb-3">Application Summary</h4>
-                    <div class="grid grid-cols-2 gap-4 text-sm">
+                    <h4 class="font-medium text-deepgray mb-3">{{ $t('detailPages.summary.title') }}</h4>
+                    <div class="block md:grid grid-cols-2 gap-4 text-sm">
                         <div>
-                            <span class="text-lightgray">Application ID:</span>
+                            <span class="text-lightgray">{{ $t('detailPages.summary.applicationID') }}:</span>
                             <span class="ml-2 font-medium">{{ application.loan_application_id }}</span>
                         </div>
                         <div>
-                            <span class="text-lightgray">Applicant:</span>
+                            <span class="text-lightgray">{{ $t('modals.loanApplicationModal.applicant') }}:</span>
                             <span class="ml-2 font-medium">{{ application.applicant_name }}</span>
                         </div>
                         <div>
-                            <span class="text-lightgray">Amount:</span>
+                            <span class="text-lightgray">{{ $t('detailPages.loanDetails.requestedAmount') }}:</span>
                             <span class="ml-2 font-medium">{{ formatAmount(application.amount) }} FCFA</span>
                         </div>
                         <div>
-                            <span class="text-lightgray">Duration:</span>
+                            <span class="text-lightgray">{{ $t('detailPages.loanDetails.duration') }}:</span>
                             <span class="ml-2 font-medium">{{ application.duration }} months</span>
                         </div>
                         <div>
-                            <span class="text-lightgray">Current Status:</span>
+                            <span class="text-lightgray">{{ $t('detailPages.summary.currentStatus') }}:</span>
                             <StatusBadge :status="application.status" class="ml-2" />
                         </div>
                         <div>
-                            <span class="text-lightgray">Submitted:</span>
+                            <span class="text-lightgray">{{ $t('detailPages.summary.submittedDate') }}:</span>
                             <span class="ml-2 font-medium">{{ formatDate(application.submitted_at) }}</span>
                         </div>
                     </div>
@@ -40,14 +40,14 @@
 
                 <!-- Engagement Letter -->
                 <div v-if="application.engagement_letter" class="bg-blue-50 rounded-lg p-4 mb-4">
-                    <h4 class="font-medium text-deepgray mb-2">Engagement Letter</h4>
+                    <h4 class="font-medium text-deepgray mb-2">{{ $t('detailPages.engagementLetter.title') }}:</h4>
                     <div class="flex items-center gap-3">
-                        <i class="fas fa-file-pdf text-red-500 text-xl"></i>
+                        
                         <div class="flex-1">
-                            <p class="text-sm text-deepgray">Engagement letter document</p>
+                            <p class="text-sm text-deepgray">{{ $t('modals.loanApplicationModal.engagementLetterDoc') }}:</p>
                             <button @click="viewEngagementLetter"
                                 class="text-blue hover:text-blue-600 text-sm underline">
-                                View Document
+                                {{ $t('modals.loanApplicationModal.viewDoc') }}
                             </button>
                         </div>
                     </div>
@@ -56,7 +56,7 @@
                 <form @submit.prevent="handleSubmit">
                     <!-- Status Selection -->
                     <div class="mb-4">
-                        <label class="block text-sm font-medium text-deepgray mb-2">New Status</label>
+                        <label class="block text-sm font-medium text-deepgray mb-2">{{ $t('modals.prospectApplicationModal.newStatus') }}:</label>
                         <div class="space-y-2">
                             <div v-for="option in statusOptions" :key="option.value"
                                 class="flex items-center p-3 border rounded-lg cursor-pointer transition-colors"
@@ -65,7 +65,7 @@
                                 <input type="radio" :value="option.value" v-model="selectedStatus"
                                     class="mr-3 text-blue focus:ring-blue">
                                 <div class="flex-1">
-                                    <div class="font-medium text-deepgray">{{ option.label }}</div>
+                                    <div class="font-medium text-deepgray">{{ $t(option.label) }}</div>
                                     <div class="text-xs text-lightgray">{{ option.description }}</div>
                                 </div>
                             </div>
@@ -75,13 +75,13 @@
                     <!-- Comment Section -->
                     <div class="mb-6">
                         <label class="block text-sm font-medium text-deepgray mb-2">
-                            Review Comments <span class="text-red-500">*</span>
+                            {{ $t('modals.loanApplicationModal.commentLabel') }} <span class="text-red-500">*</span>
                         </label>
-                        <textarea v-model="comments" placeholder="Provide detailed comments about your decision..."
+                        <textarea v-model="comments" :placeholder="$t('modals.loanApplicationModal.commentPlaceholder')"
                             class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue focus:border-transparent"
                             rows="4" required></textarea>
                         <p class="text-xs text-lightgray mt-1">
-                            These comments will be included in the email notification sent to the applicant.
+                           {{ $t('modals.loanApplicationModal.commentPrompt') }}
                         </p>
                         <p class="text-red-500 text-xs">{{ error }}</p>
                     </div>
@@ -91,7 +91,7 @@
                         <BaseButton buttonType="button"
                             buttonStyle="px-4 py-2 border border-gray-300 rounded-md text-deepgray hover:bg-gray-50 transition-colors cursor-pointer"
                             @click="closeModal">
-                            <template #buttonLabel>Cancel</template>
+                            <template #buttonLabel>{{ $t('modals.prospectApplicationModal.cancelButton') }}</template>
                         </BaseButton>
 
                         <BaseButton buttonType="submit"
@@ -104,7 +104,7 @@
                                 <span v-if="isSubmitting">
 
                                 </span>
-                                <span v-else>Update Status</span>
+                                <span v-else>{{ $t('modals.prospectApplicationModal.submitButton') }}</span>
                             </template>
                         </BaseButton>
                     </div>
@@ -135,7 +135,7 @@ const comments = ref('')
 const isSubmitting = ref(false)
 const error = ref('')
 
-const statusOptions = tableConfig.loanApplications.statusOptions
+const statusOptions = tableConfig.loanApplications.statusOptions.slice(1,6)
 
 const handleSubmit = async () => {
     if (!selectedStatus.value || !comments.value.trim()) {

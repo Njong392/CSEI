@@ -3,33 +3,33 @@
         <!-- Header -->
         <div class="mb-6">
             <button @click="goBack" class="flex items-center text-blue hover:text-blue-600 mb-4 transition-colors">
-                <i class="fas fa-arrow-left mr-2"></i>
-                Back to Applications
-            </button>
+                < {{ $t('detailPages.prospectDetailView.backToApplications') }} </button>
 
-            <div class="flex justify-between items-start">
-                <div>
-                    <h1 class="text-3xl font-bold text-deepgray mb-2">Prospect Application Details</h1>
-                    <p class="text-lightgray">Review and manage prospect application status</p>
-                </div>
+                    <div class="block md:flex justify-between items-start">
+                        <div>
+                            <h1 class="text-3xl font-bold text-deepgray mb-2">{{
+                                $t('detailPages.prospectDetailView.pageTitle') }}</h1>
+                            <p class="text-lightgray">{{ $t('detailPages.prospectDetailView.pagesubTitle') }}</p>
+                        </div>
 
-                <div class="flex items-center gap-4">
-                    <status-badge v-if="prospect" :status="prospect.prospect_status" size="large" />
-                    <BaseButton v-if="prospect" buttonType="button"
-                        buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer disabled:opacity-50"
-                        @click="showStatusModal = true" :disabled="prospect.prospect_status === 'approved' || prospect.prospect_status === 'rejected' || loading === true">
-                        <template #buttonLabel>
-                            Update Status
-                        </template>
-                    </BaseButton>
-                </div>
-            </div>
+                        <div class="flex items-center gap-4">
+                            <status-badge v-if="prospect" :status="prospect.prospect_status" size="large" />
+                            <BaseButton v-if="prospect" buttonType="button"
+                                buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer disabled:opacity-25"
+                                @click="showStatusModal = true"
+                                :disabled="prospect.prospect_status === 'approved' || prospect.prospect_status === 'rejected' || loading === true">
+                                <template #buttonLabel>
+                                    {{ $t('detailPages.prospectDetailView.buttonLabel') }}
+                                </template>
+                            </BaseButton>
+                        </div>
+                    </div>
         </div>
 
         <!-- Success Message -->
         <div v-if="updateSuccess" class="bg-green-50 border border-green-200 rounded-md p-4 mb-6">
             <div class="flex items-center">
-                
+
                 <p class="text-green-800">Status updated successfully! Email notification sent to prospect.</p>
             </div>
         </div>
@@ -43,7 +43,7 @@
         <div v-else-if="error" class="bg-red-50 border border-red-200 rounded-md p-4">
             <div class="flex items-center">
 
-                <p class="text-red-800">Error loading prospect details: {{ error }}</p>
+                <p class="text-red-800">{{ $t('detailPages.prospectDetailView.errorLoading', {error: error}) }}</p>
             </div>
         </div>
 
@@ -54,34 +54,39 @@
                 <div class="px-6 py-4 bg-gray-50">
                     <h2 class="text-xl font-semibold text-deepgray flex items-center">
 
-                        Personal Information
+                        {{ $t('detailPages.prospectDetailView.applicationInfo') }}
                     </h2>
                 </div>
                 <div class="p-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Full Name</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.prospectName') }}</label>
                             <p class="text-lg font-semibold text-deepgray">{{ prospect.prospect_name }}</p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Date of Birth</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.DOB') }}</label>
                             <p class="text-deepgray">{{ formatDate(prospect.date_of_birth) }} ({{
                                 calculateAge(prospect.date_of_birth) }} years old)</p>
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-lightgray mb-1">Email</label>
-                            <p class="text-deepgray">{{ prospect.email }}</p>
+                            <p class="text-deepgray">{{ $t('detailPages.prospectDetailView.email') }}</p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Primary Phone</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.phone') }}</label>
                             <p class="text-deepgray">{{ prospect.first_telephone_line }}</p>
                         </div>
                         <div v-if="prospect.second_telephone_line">
-                            <label class="block text-sm font-medium text-lightgray mb-1">Secondary Phone</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.secondaryPhone') }}</label>
                             <p class="text-deepgray">{{ prospect.second_telephone_line }}</p>
                         </div>
                         <div v-if="prospect.telegram_contact">
-                            <label class="block text-sm font-medium text-lightgray mb-1">Telegram</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.telegram') }}</label>
                             <p class="text-deepgray">{{ prospect.telegram_contact }}</p>
                         </div>
                     </div>
@@ -92,26 +97,30 @@
             <div class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
                     <h2 class="text-xl font-semibold text-deepgray flex items-center">
+                        {{ $t('detailPages.prospectDetailView.addressInfo') }}
 
-                        Address Information
                     </h2>
                 </div>
                 <div class="p-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Address Line 1</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.addressLine1') }}</label>
                             <p class="text-deepgray">{{ prospect.first_address_line }}</p>
                         </div>
                         <div v-if="prospect.second_address_line">
-                            <label class="block text-sm font-medium text-lightgray mb-1">Address Line 2</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.addressLine2') }}</label>
                             <p class="text-deepgray">{{ prospect.second_address_line }}</p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">City</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.city') }}</label>
                             <p class="text-deepgray">{{ prospect.city }}</p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Country</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.country') }}</label>
                             <p class="text-deepgray">{{ prospect.country }}</p>
                         </div>
                     </div>
@@ -122,22 +131,24 @@
             <div class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
                     <h2 class="text-xl font-semibold text-deepgray flex items-center">
-                        
-                        Emergency Contact
+                        {{ $t('detailPages.prospectDetailView.emergencyContact') }}
                     </h2>
                 </div>
                 <div class="p-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Contact Name</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.contactName') }}</label>
                             <p class="text-deepgray">{{ prospect.emergency_contact }}</p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Phone Number</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.emergencyPhone') }}</label>
                             <p class="text-deepgray">{{ prospect.emergency_phonenumber }}</p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Email</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.emergencyEmail') }}</label>
                             <p class="text-deepgray">{{ prospect.emergency_email }}</p>
                         </div>
                     </div>
@@ -148,21 +159,23 @@
             <div class="border-b border-gray-200">
                 <div class="px-6 py-4 bg-gray-50">
                     <h2 class="text-xl font-semibold text-deepgray flex items-center">
-                       
-                        Financial Information
+
+                        {{ $t('detailPages.prospectDetailView.financialInfo') }}
                     </h2>
                 </div>
                 <div class="p-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Monthly Commitment</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.monthlyCommitment') }}</label>
                             <p class="text-2xl font-bold text-deepgray">
                                 {{ formatAmount(prospect.monthly_commitment) }}
                                 <span class="text-sm font-normal text-lightgray">FCFA</span>
                             </p>
                         </div>
                         <div v-if="prospect.referrer_id">
-                            <label class="block text-sm font-medium text-lightgray mb-1">Referrer ID</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.referrerID') }}</label>
                             <p class="text-deepgray">{{ prospect.referrer_id }}</p>
                         </div>
                     </div>
@@ -174,30 +187,33 @@
                 <div class="px-6 py-4 bg-gray-50">
                     <h2 class="text-xl font-semibold text-deepgray flex items-center">
 
-                        Documents
+                        {{ $t('detailPages.prospectDetailView.documents') }}
                     </h2>
                 </div>
                 <div class="p-6">
-                    <div class="flex items-center gap-4 p-4 bg-red-50 rounded-lg">
+                    <div class="flex flex-col gap-4 p-4 bg-red-50 rounded-lg">
 
                         <div class="flex-1">
-                            <h4 class="font-medium text-deepgray">National ID and Admission Fees</h4>
+                            <h4 class="font-medium text-deepgray">{{ $t('detailPages.prospectDetailView.documentsTitle')
+                                }}</h4>
                             <p class="text-sm text-lightgray mt-1">
-                                Review the applicant's national ID and admission fee documents.
+                                {{ $t('detailPages.prospectDetailView.documentsSubtitle') }}
                             </p>
                         </div>
-                        <div>
+                        <div class="flex flex-col gap-2 md:block">
                             <BaseButton buttonType="button"
-                                buttonStyle="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-colors cursor-pointer m-2" @click="viewNationalId">
+                                buttonStyle="px-2 md:px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-colors cursor-pointer mr-2"
+                                @click="viewNationalId">
                                 <template #buttonLabel>
-                                    Open National ID
+                                    {{ $t('detailPages.prospectDetailView.nationalIdLabel') }}
                                 </template>
                             </BaseButton>
 
                             <BaseButton buttonType="button"
-                                buttonStyle="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-colors cursor-pointer" @click="viewAdmissionFees">
+                                buttonStyle="px-2 md:px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-colors cursor-pointer"
+                                @click="viewAdmissionFees">
                                 <template #buttonLabel>
-                                    Open Admission Fees
+                                    {{ $t('detailPages.prospectDetailView.admissionFeesLabel') }}
                                 </template>
                             </BaseButton>
                         </div>
@@ -210,21 +226,24 @@
                 <div class="px-6 py-4 bg-gray-50">
                     <h2 class="text-xl font-semibold text-deepgray flex items-center">
 
-                        Application Status
+                        {{ $t('detailPages.prospectDetailView.applicationStatus') }}
                     </h2>
                 </div>
                 <div class="p-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Current Status</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.status') }}</label>
                             <StatusBadge :status="prospect.prospect_status" size="large" />
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Application Date</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.applicationDate') }}</label>
                             <p class="text-deepgray">{{ formatDate(prospect.submitted_at) }}</p>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-lightgray mb-1">Terms Agreed</label>
+                            <label class="block text-sm font-medium text-lightgray mb-1">{{
+                                $t('detailPages.prospectDetailView.termsAgreed') }}</label>
                             <p class="text-deepgray">
 
                                 {{ prospect.sworn_statement ? 'Yes' : 'No' }}
@@ -240,15 +259,16 @@
                     buttonStyle="px-4 py-2 border border-gray-300 rounded-md text-deepgray hover:bg-gray-50 transition-colors cursor-pointer"
                     @click="goBack">
                     <template #buttonLabel>
-                        Back to List
+                        {{ $t('detailPages.prospectDetailView.backToList') }}
                     </template>
                 </BaseButton>
 
                 <BaseButton buttonType="button"
-                    buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer disabled:opacity-50"
-                    @click="showStatusModal = true" :disabled="prospect.prospect_status === 'approved' || prospect.prospect_status === 'rejected' || loading === true">
+                    buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer disabled:opacity-25"
+                    @click="showStatusModal = true"
+                    :disabled="prospect.prospect_status === 'approved' || prospect.prospect_status === 'rejected' || loading === true">
                     <template #buttonLabel>
-                        Update Status
+                        {{ $t('detailPages.prospectDetailView.updateStatus') }}
                     </template>
                 </BaseButton>
             </div>

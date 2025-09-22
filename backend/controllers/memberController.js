@@ -115,7 +115,7 @@ exports.requestPasswordReset = async (req, res) => {
       "UPDATE Members SET password_reset_token = @token, password_reset_expires = @expires WHERE member_id = @memberId"
     );
 
-    const resetUrl = `http://localhost:5173/reset-password/${resetToken}`;
+    const resetUrl = `http://localhost:3001/reset-password/${resetToken}`;
 
    // Send the reset link via email
     const mailOptions = {
