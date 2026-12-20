@@ -62,7 +62,7 @@
                             <span class="text-gray-600">
                                
 
-                                {{ $t('dashboard.main.transactionPeriod', { totalTransactions: filteredTransactions.length , period: $t(getTimePeriodLabel()) }) }}
+                                {{ $t('dashboard.main.transactionsFound', { totalTransactions: filteredTransactions.length , period: $t(getTimePeriodLabel()) }) }}
                             </span>
                             <span class="font-medium text-gray-900" v-if="transactionTotal !== 0">
                                 Total: {{ formatAmount(Math.abs(transactionTotal)) }} FCFA

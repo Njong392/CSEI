@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "npx vite --port 3001",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "docs:dev": "vuepress dev user",
+    "docs:build": "vuepress build user"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
@@ -24,7 +26,10 @@
   "devDependencies": {
     "@tailwindcss/forms": "^0.5.10",
     "@vitejs/plugin-vue": "^5.2.3",
+    "@vuepress/bundler-vite": "^2.0.0-rc.24",
+    "@vuepress/theme-default": "^2.0.0-rc.112",
     "vite": "^6.2.4",
-    "vite-plugin-vue-devtools": "^7.7.2"
+    "vite-plugin-vue-devtools": "^7.7.2",
+    "vuepress": "^2.0.0-rc.24"
   }
 }

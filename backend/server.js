@@ -5,6 +5,7 @@ const dbConfig = require('./config/db')
 const prospectRoutes = require('./routes/prospectRoute')
 const memberRoutes = require('./routes/memberRoute')
 const loanApplicationRoutes = require('./routes/loanApplicationRoute')
+const announcementRoutes = require('./routes/announcementRoute')
 const cookieParser = require('cookie-parser')
 const cors = require('cors')
 const rateLimit = require('express-rate-limit')
@@ -44,6 +45,7 @@ app.use((req, res, next) => {
 app.use('/api/prospects', prospectRoutes)
 app.use('/api/members', memberRoutes)
 app.use('/api/loans', loanApplicationRoutes)
+app.use('/api/announcements', announcementRoutes)
 
 // Connect to SQL Server
 sql

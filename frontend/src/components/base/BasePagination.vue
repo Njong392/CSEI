@@ -13,9 +13,12 @@
         <!-- Page numbers -->
         <div class="flex items-center space-x-1">
             <!-- First page -->
-            <button v-if="showFirstPage" @click="goToPage(1)"
-                class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50"
-                :class="{ 'bg-blue-50 border-blue-500 text-blue-600': currentPage === 1 }">
+            <button v-if="showFirstPage" @click="goToPage(1)" :class="[
+                'px-3 py-2 text-sm font-medium border hover:bg-gray-50',
+                currentPage === 1
+                    ? 'bg-blue-50 border-blue-500 text-blue-600'
+                    : 'bg-white border-gray-300 text-gray-700'
+            ]">
                 1
             </button>
 
@@ -23,9 +26,12 @@
             <span v-if="showFirstEllipsis" class="px-3 py-2 text-gray-500">...</span>
 
             <!-- Visible page numbers -->
-            <button v-for="page in visiblePages" :key="page" @click="goToPage(page)"
-                class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50"
-                :class="{ 'bg-blue-50 border-blue-500 text-blue-600': currentPage === page }">
+            <button v-for="page in visiblePages" :key="page" @click="goToPage(page)" :class="[
+                'px-3 py-2 text-sm font-medium border hover:bg-gray-50',
+                currentPage === page
+                    ? 'bg-blue-50 border-blue-500 text-blue-600'
+                    : 'bg-white border-gray-300 text-gray-700'
+            ]">
                 {{ page }}
             </button>
 
@@ -33,9 +39,12 @@
             <span v-if="showLastEllipsis" class="px-3 py-2 text-gray-500">...</span>
 
             <!-- Last page -->
-            <button v-if="showLastPage" @click="goToPage(totalPages)"
-                class="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50"
-                :class="{ 'bg-blue-50 border-blue-500 text-blue-600': currentPage === totalPages }">
+            <button v-if="showLastPage" @click="goToPage(totalPages)" :class="[
+                'px-3 py-2 text-sm font-medium border hover:bg-gray-50',
+                currentPage === totalPages
+                    ? 'bg-blue-50 border-blue-500 text-blue-600'
+                    : 'bg-white border-gray-300 text-gray-700'
+            ]">
                 {{ totalPages }}
             </button>
         </div>

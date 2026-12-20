@@ -96,9 +96,7 @@
 
                         <BaseButton buttonType="submit"
                             buttonStyle="px-4 py-2 bg-blue text-white rounded-md hover:bg-gray transition-colors cursor-pointer disabled:opacity-50"
-                            :disabled="isSubmitting || !comments.trim() || !selectedStatusapplication.status ===
-                                'approved' || application.status ===
-                                'rejected' || loading === true">
+                            :disabled="isSubmitting || !comments.trim() || loading === true">
 
                             <template #buttonLabel>
                                 <span v-if="isSubmitting">

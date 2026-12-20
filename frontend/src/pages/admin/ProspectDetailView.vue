@@ -2,28 +2,29 @@
     <div class="max-w-4xl mx-auto p-6">
         <!-- Header -->
         <div class="mb-6">
-            <button @click="goBack" class="flex items-center text-blue hover:text-blue-600 mb-4 transition-colors">
-                < {{ $t('detailPages.prospectDetailView.backToApplications') }} </button>
+            <RouterLink to="/admin/prospect-applications"
+                class="flex items-center text-blue hover:text-blue-600 mb-4 transition-colors">
+                {{ $t('detailPages.prospectDetailView.backToApplications') }} </RouterLink>
 
-                    <div class="block md:flex justify-between items-start">
-                        <div>
-                            <h1 class="text-3xl font-bold text-deepgray mb-2">{{
-                                $t('detailPages.prospectDetailView.pageTitle') }}</h1>
-                            <p class="text-lightgray">{{ $t('detailPages.prospectDetailView.pagesubTitle') }}</p>
-                        </div>
+            <div class="block md:flex justify-between items-start">
+                <div>
+                    <h1 class="text-3xl font-bold text-deepgray mb-2">{{
+                        $t('detailPages.prospectDetailView.pageTitle') }}</h1>
+                    <p class="text-lightgray">{{ $t('detailPages.prospectDetailView.pagesubTitle') }}</p>
+                </div>
 
-                        <div class="flex items-center gap-4">
-                            <status-badge v-if="prospect" :status="prospect.prospect_status" size="large" />
-                            <BaseButton v-if="prospect" buttonType="button"
-                                buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer disabled:opacity-25"
-                                @click="showStatusModal = true"
-                                :disabled="prospect.prospect_status === 'approved' || prospect.prospect_status === 'rejected' || loading === true">
-                                <template #buttonLabel>
-                                    {{ $t('detailPages.prospectDetailView.buttonLabel') }}
-                                </template>
-                            </BaseButton>
-                        </div>
-                    </div>
+                <div class="flex items-center gap-4">
+                    <status-badge v-if="prospect" :status="prospect.prospect_status" size="large" />
+                    <BaseButton v-if="prospect" buttonType="button"
+                        buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer disabled:opacity-25"
+                        @click="showStatusModal = true"
+                        :disabled="prospect.prospect_status === 'approved' || prospect.prospect_status === 'rejected' || loading === true">
+                        <template #buttonLabel>
+                            {{ $t('detailPages.prospectDetailView.buttonLabel') }}
+                        </template>
+                    </BaseButton>
+                </div>
+            </div>
         </div>
 
         <!-- Success Message -->
@@ -255,13 +256,11 @@
 
             <!-- Action Buttons -->
             <div class="px-6 py-4 bg-gray-50 flex justify-end gap-3">
-                <BaseButton buttonType="button"
-                    buttonStyle="px-4 py-2 border border-gray-300 rounded-md text-deepgray hover:bg-gray-50 transition-colors cursor-pointer"
-                    @click="goBack">
-                    <template #buttonLabel>
-                        {{ $t('detailPages.prospectDetailView.backToList') }}
-                    </template>
-                </BaseButton>
+
+                <RouterLink to="/admin/prospect-applications"
+                    class="px-4 py-2 border border-gray-300 rounded-md text-deepgray hover:bg-gray-50 transition-colors cursor-pointer">
+                {{ $t('detailPages.prospectDetailView.backToList') }}
+                </RouterLink>
 
                 <BaseButton buttonType="button"
                     buttonStyle="bg-blue text-white px-4 py-2 rounded-md hover:bg-gray transition-colors cursor-pointer disabled:opacity-25"
@@ -285,7 +284,7 @@ import { ref, onMounted } from 'vue';
 import BaseButton from '@/components/base/BaseButton.vue';
 import StatusBadge from '@/components/layout/StatusBadge.vue';
 import StatusUpdateModal from '@/components/layout/StatusUpdateModal.vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute, useRouter, RouterLink } from 'vue-router';
 import { useAuthStore } from '@/stores/UserAuth';
 import formatAmount from '@/utils/formatAmount';
 import formatDate from '@/utils/formatDate';
@@ -355,10 +354,6 @@ const updateProspectStatus = async({ status, comment}) => {
     } catch(err){
         error.value = err.message
     }
-}
-
-const goBack = () => {
-    router.back()
 }
 
 onMounted(() => {

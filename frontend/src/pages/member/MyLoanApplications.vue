@@ -29,7 +29,7 @@
 
         <!-- Applications List -->
         <div v-else-if="applications && applications.length > 0" class="space-y-4">
-            <div v-for="application in applications" :key="application.loan_application_id"
+            <div v-for="application in paginatedApplications" :key="application.loan_application_id"
                 class="bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden hover:shadow-xl transition-shadow">
                 <div class="p-6">
                     <div class="flex justify-between items-start mb-4">
@@ -137,11 +137,18 @@
                 </BaseButton>
             </RouterLink>
         </div>
+
+        <!-- Pagination-->
+         <div class="flex justify-center mt-4" v-if="totalPages > 1">
+            <BasePagination :currentPage="currentPage" :totalPages="totalPages" @page-changed="handlePageChange" />
+
+         </div>
+         
     </main>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import StatusBadge from '@/components/layout/StatusBadge.vue'
 import { useAuthStore } from '@/stores/UserAuth'
@@ -149,6 +156,7 @@ import fetchWithCookies from '@/utils/fetchWrapper'
 import formatAmount from '@/utils/formatAmount'
 import formatDate from '@/utils/formatDate'
 import { RouterLink, useRouter } from 'vue-router'
+import BasePagination from '@/components/base/BasePagination.vue'
 
 const auth = useAuthStore()
 const router = useRouter()
@@ -157,6 +165,8 @@ const baseUrl = `${import.meta.env.VITE_API_URL}/loans`
 const applications = ref([])
 const loading = ref(true)
 const error = ref(null)
+const currentPage = ref(1)
+const itemsPerPage = 3
 
 const fetchApplications = async () => {
     if (auth.isAuthenticated && auth.user.memberId) {
@@ -170,6 +180,20 @@ const fetchApplications = async () => {
             loading.value = false
         }
     }
+}
+
+const paginatedApplications = computed(() => {
+    const start = (currentPage.value - 1) * itemsPerPage
+    const end = start + itemsPerPage
+    return applications.value.slice(start, end)
+})
+
+const totalPages = computed(() => {
+    return Math.ceil(applications.value.length / itemsPerPage)
+})
+
+const handlePageChange = (page) => {
+    currentPage.value = page
 }
 
 const viewApplication = (applicationId) => {

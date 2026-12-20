@@ -69,7 +69,7 @@ const itemsPerPage = computed(() => {
     switch (currentViewIndex.value) {
         case 0: return 10 // Table view
         case 1: return 12 // Tiles view (3x4 grid)
-        case 2: return 8  // Tall tiles view (2x4 grid)
+        case 2: return 9  // Tall tiles view (3x3 grid)
         default: return 10
     }
 })

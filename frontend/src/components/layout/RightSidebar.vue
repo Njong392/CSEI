@@ -128,7 +128,7 @@ const showMessage = (type, message) => {
 }
 
 const handleActionClick = async (action) => {
-    if (action.label === 'Download Account statement') {
+    if (action.label === 'sidebar.downloadLetter') {
         await downloadStatement()
     } else if (action.label === 'Download loan statement') {
         // TODO: Implement loan statement download later

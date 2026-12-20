@@ -10,15 +10,15 @@ const pageConfig = {
       label: "sidebar.biographyLabel",
       route: "/biography",
     },
-    // {
-    //   icon: "fa-solid fa-bell",
-    //   label: "Announcements",
-    //   route: "/announcements",
-    // },
+    {
+      icon: "fa-solid fa-bell",
+      label: "sidebar.announcementsLabel",
+      route: "/announcements",
+    },
     {
       icon: "fa-solid fa-folder",
       label: "sidebar.prospectLabel",
-      route: "/prospect-applications",
+      route: "/admin/prospect-applications",
       roles: ["admin"],
     },
     {

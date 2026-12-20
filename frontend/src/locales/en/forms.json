@@ -141,7 +141,7 @@
         "secondaryPhone": "Secondary Phone",
         "secondaryPhonePlaceholder": "Enter secondary phone",
         "telegram": "Telegram Contact",
-        "telegramPlaceholder": "@username",
+        "telegramPlaceholder": "username",
         "addressInfo": "Address Information",
         "address1": "Address Line 1",
         "address1Placeholder": "Enter address line 1",

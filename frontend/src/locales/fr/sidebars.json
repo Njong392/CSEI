@@ -1,8 +1,9 @@
 {
     "dashboardLabel": "Tableau de bord",
     "biographyLabel": "Biographie",
+    "announcementsLabel": "Annonces",
     "prospectLabel": "Prospects",
-    "loanLabel": "Prêt",
+    "loanLabel": "Prêts",
     "loanApplicationLabel": "Demandes de prêt",
     "logoutLabel": "Déconnecter",
     "copyLink": "Cliquez pour copier le lien de parrainage",

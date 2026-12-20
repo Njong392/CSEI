@@ -20,6 +20,8 @@ import modalsEn from "../locales/en/modals";
 import modalsFr from "../locales/fr/modals";
 import formsEn from "../locales/en/forms"
 import formsFr from "../locales/fr/forms"
+import announcementsFr from "../locales/fr/announcements";
+import announcementsEn from "../locales/en/announcements";
 
 // detect browser language
 const savedLocale = localStorage.getItem('locale')
@@ -50,7 +52,8 @@ const i18n = createI18n({
             detailPages: detailPagesEn,
             memberLoans: memberLoansEn,
             modals: modalsEn,
-            forms: formsEn
+            forms: formsEn,
+            announcements: announcementsEn
         },
         fr:{
             login: loginFr,
@@ -62,7 +65,8 @@ const i18n = createI18n({
             detailPages: detailPagesFr,
             memberLoans: memberLoansFr,
             modals: modalsFr,
-            forms: formsFr
+            forms: formsFr,
+            announcements: announcementsFr
         }
     }
 })

@@ -148,7 +148,7 @@
         "secondaryPhone": "Téléphone secondaire",
         "secondaryPhonePlaceholder": "Entrez le téléphone secondaire",
         "telegram": "Contact Telegram",
-        "telegramPlaceholder": "@nomutilisateur",
+    "telegramPlaceholder": "nomutilisateur",
         "addressInfo": "Informations d'adresse",
         "address1": "Adresse ligne 1",
         "address1Placeholder": "Entrez l'adresse ligne 1",

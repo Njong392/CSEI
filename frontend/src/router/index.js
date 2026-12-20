@@ -15,6 +15,7 @@ import AdminLoanApplications from "@/pages/admin/AdminLoanApplications.vue";
 import AdminLoanDetail from "@/pages/admin/AdminLoanDetail.vue";
 import { useAuthStore } from "@/stores/UserAuth";
 import UpdateProfile from "@/pages/member/UpdateProfile.vue";
+import Announcements from "@/pages/member/Announcements.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -36,7 +37,15 @@ const router = createRouter({
       },
     },
     {
-      path: "/prospect-applications",
+      path: "/announcements",
+      name: "announcements",
+      component: Announcements,
+      meta: {
+        requiresAuth: true,
+      },
+    },
+    {
+      path: "/admin/prospect-applications",
       name: "prospect-applications",
       component: ProspectApplicationTable,
       meta: {
@@ -45,7 +54,7 @@ const router = createRouter({
       },
     },
     {
-      path: "/prospect-detail/:id",
+      path: "/admin/prospect-applications/:id",
       name: "prospect-detail",
       component: ProspectDetailView,
       meta: {
