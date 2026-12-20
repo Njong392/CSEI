@@ -1,0 +1,4 @@
+# Database schema exports and queries (kept local only)
+/documentation/*.pdf
+/documentation/*.docx
+/documentation/queries/

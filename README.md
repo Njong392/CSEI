@@ -1,116 +1,169 @@
 # CSEI Platform
 
-Vue based self-service portal for microfinance members
+A self-service portal for microfinance members, built with Vue 3, Express and SQL Server. Members follow their account and apply for loans, prospects apply to join, and administrators review both. The interface is available in English and French.
 
-# Getting Started
-## Prerequisites
-- Node.js (>= 18)
-- npm
+![Member dashboard](documentation/screenshots/dashboard.png)
 
-## Installation
+> All names, amounts and contact details in the screenshots are fictional.
+
+## Features
+
+**Members**
+- View account balance and recent transactions, filtered by period
+- Download an account statement as a PDF
+- Apply for a loan with guarantors and an engagement letter, then track its status
+- Read announcements and update their profile
+- Invite prospects with a personal referral link
+
+**Prospects**
+- Apply for membership through a referral link, with supporting documents
+
+**Administrators**
+- Search, filter and review loan applications
+- Review prospect applications
+- Post and delete announcements
+
+## Screenshots
+
+### Members
+
+| My loans | Loan application |
+| --- | --- |
+| ![List of a member's loan applications](documentation/screenshots/my-loans.png) | ![Loan application form](documentation/screenshots/loan-application.png) |
+
+| French interface | Login |
+| --- | --- |
+| ![Dashboard in French](documentation/screenshots/dashboard-fr.png) | ![Login page](documentation/screenshots/login.png) |
+
+### Administrators
+
+| Loan applications | Loan review |
+| --- | --- |
+| ![Loan applications table](documentation/screenshots/admin-loans.png) | ![Loan application review page](documentation/screenshots/admin-loan-detail.png) |
+
+| Prospect applications | Announcements |
+| --- | --- |
+| ![Prospect applications table](documentation/screenshots/admin-prospects.png) | ![Announcements page](documentation/screenshots/announcements.png) |
+
+### Prospects and mobile
+
+| Membership application | Mobile dashboard |
+| --- | --- |
+| ![Membership application form](documentation/screenshots/prospect-form.png) | <img src="documentation/screenshots/dashboard-mobile.png" alt="Dashboard on a phone" width="240"> |
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Frontend | Vue 3, Vite, Pinia, Vue Router, Vue I18n, Tailwind CSS |
+| Backend | Node.js, Express 5, JWT sessions in cookies |
+| Database | Microsoft SQL Server |
+| Files | Amazon S3 for uploads, PDFKit for statements |
+| Email | Nodemailer with Gmail |
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 18 or later, and npm
+- A SQL Server instance with the project database. The schema and setup queries are not included in this repository; ask the maintainer for them
+- An S3 bucket for file uploads
+- A Gmail account with an app password for outgoing email
+
+### 1. Install
+
+From the root of the cloned repository:
 
 ```bash
-git clone 
-cd backend
-npm install
-cd frontend
-npm install
+npm install --prefix backend
+npm install --prefix frontend
 ```
 
-## Development
-In both the `frontend` and `backend` folders, run;
+### 2. Configure
+
+Create `backend/.env`:
+
+```ini
+PORT=4000
+CLIENT_URL=http://localhost:3001
+
+DB_SERVER=localhost
+SERVER_PORT=<sql_server_port>
+DB_NAME=<db_name>
+DB_USER=<db_user>
+DB_PASSWORD=<db_password>
+
+SECRET_ACCESS_TOKEN=<long_random_string>
+
+EMAIL_USER=<gmail_address>
+EMAIL_PASS=<gmail_app_password>
+
+AWS_ACCESS_KEY_ID=<aws_access_key_id>
+AWS_SECRET_ACCESS_KEY=<aws_secret_access_key>
+AWS_REGION=<aws_region>
+S3_BUCKET_NAME=<s3_bucket>
+```
+
+- `PORT` is the API port. `SERVER_PORT` is the SQL Server port.
+- `SECRET_ACCESS_TOKEN` signs the session tokens. Use a long random value.
+- `EMAIL_PASS` is generated under "App passwords" in the Google Account security settings.
+
+Create `frontend/.env`:
+
+```ini
+VITE_API_URL=http://localhost:4000/api
+```
+
+Never commit either `.env` file, and never put secrets in the frontend one.
+
+### 3. Run
+
+Start each in its own terminal:
+
 ```bash
-npm run dev
-```
-App runs at: http://localhost:3001
-
-## Configuration
-Create a `.env` in the root of the backend folder
-
-```javascript
-CLIENT_URL = http://localhost:3001
-PORT = <port_number>
-DB_NAME = <db_name>
-DB_PASSWORD = <db_password>
-DB_USER = <db_user>
-SERVER_PORT = <server_port>
-DB_SERVER = localhost
-EMAIL_USER = <email>
-EMAIL_PASS = <email_password>
-SECRET_ACCESS_TOKEN = <aws_access_token>
-AWS_ACCESS_KEY_ID = <aws_access_id>
-AWS_SECRET_ACCESS_KEY = <aws_secret_access_key>
-AWS_REGION = <aws_region>
-S3_BUCKET_NAME = <s3_bucket>
-```
-The `email_user` in the case above is the email associated to nodemailer. `email_pass` is generated in the "App passwords" section of your Google Account security settings. 
-
-Create a `.env` in the root of the frontend folder
-```javascript
-VITE_API_URL = http://localhost:4000/api
-AWS_ACCESS_KEY_ID = <aws_key_id>
-AWS_SECRET_ACCESS_KEY = <aws_secret_access_key>
-AWS_REGION = <aws_region>
-S3_BUCKET_NAME = <bucket_name>
-VITE_S3_BUCKET_URL = <s3_bucket_url>
+npm run dev --prefix backend
 ```
 
+```bash
+npm run dev --prefix frontend
+```
 
-## Project Structure
+Open http://localhost:3001.
+
+To build the frontend for production, run `npm run build --prefix frontend`. The output goes to `frontend/dist`.
+
+## Project structure
+
 ```plaintext
 backend/
- ├─ config/             # Database config and constraints for forms
- ├─ controllers/        # Handler methods
- ├─ middleware/         # Middleware
- ├─ routes/             # Routes
- ├─ utils/              # Small functions for date, amm't formattings etc
+├─ config/          # Database connection and required form fields
+├─ controllers/     # Request handlers
+├─ middleware/      # Authentication and role checks
+├─ routes/          # API routes
+├─ utils/           # PDF, email, S3 and formatting helpers
+└─ server.js        # Entry point
 documentation/
- ├─ queries/            # Necessary queries 
- ├─ documentation.md.   # Database documentation
+├─ screenshots/     # Images used in this README
+└─ README.md        # Database setup notes
 frontend/
- ├─ public/       
- ├─ src/                # Vue components
-    ├─ assets/          # main.css with custom tailwind 
-    ├─ components/       
-        ├─ base/        # base components for buttons, fields, pagination etc
-        ├─ layout/      # for layout components like sidebars and navbars
-        ├─ skeleton/    # for skeleton views
-    ├─ config/          # specifying table and page layout
-    ├─ locales/         # i18n
-    ├─ pages/
-        ├─ admin/       # admin specific pages
-        ├─ auth/        # login, reset email and password
-        ├─ error/       # 404 page
-        ├─ member/      # member specific pages
-        ├─ prospect/    # prospect application form
-    ├─ plugins/         # i18n config file
-    ├─ router/          # routes
-    ├─ stores/          # pinia stores
-    ├─ utils/           # handler functions
-    ├─ App.vue          
-    ├─ main.js          # entry point
- └─ README.md           # this doc
- 
- ```
+└─ src/
+   ├─ components/   # Base, layout and skeleton components
+   ├─ config/       # Table and page configuration
+   ├─ locales/      # English and French translations
+   ├─ pages/        # Admin, auth, error, member and prospect pages
+   ├─ plugins/      # i18n setup
+   ├─ router/       # Routes and access guards
+   ├─ stores/       # Pinia stores
+   └─ utils/        # Helper functions
+```
 
- ## Key Features
- - Login 
- - Multilingual (Eng and French)
- - Prospects can submit applications
- - Members can submit loan applications
- - Admins can review applications
- - Members can review recent transactions
- - Possibility of downloading bank statements
-  
-## Development Notes
-- State management: Pinia
-- Routing: Vue Router
-- API client: Fetch API
-- Styling: Tailwind CSS
-- Internationalization: Vue I18n
-- File upload Management: Amazon s3
- 
-  
+## API overview
 
+All routes are prefixed with `/api`.
 
-
+| Route | Purpose |
+| --- | --- |
+| `/members` | Login, profile, transactions, statements, password reset |
+| `/prospects` | Membership applications and their review |
+| `/loans` | Loan applications, review and statistics |
+| `/announcements` | Announcements |
