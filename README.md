@@ -2,9 +2,9 @@
 
 A self-service portal for microfinance members, built with Vue 3, Express and SQL Server. Members follow their account and apply for loans, prospects apply to join, and administrators review both. The interface is available in English and French.
 
-![Member dashboard](documentation/screenshots/dashboard.png)
+![Admin dashboard](documentation/screenshots/admin-dashboard.png)
 
-> All names, amounts and contact details in the screenshots are fictional.
+> All names, amounts and contact details in the screenshot are fictional.
 
 ## Features
 
@@ -22,34 +22,6 @@ A self-service portal for microfinance members, built with Vue 3, Express and SQ
 - Search, filter and review loan applications
 - Review prospect applications
 - Post and delete announcements
-
-## Screenshots
-
-### Members
-
-| My loans | Loan application |
-| --- | --- |
-| ![List of a member's loan applications](documentation/screenshots/my-loans.png) | ![Loan application form](documentation/screenshots/loan-application.png) |
-
-| French interface | Login |
-| --- | --- |
-| ![Dashboard in French](documentation/screenshots/dashboard-fr.png) | ![Login page](documentation/screenshots/login.png) |
-
-### Administrators
-
-| Loan applications | Loan review |
-| --- | --- |
-| ![Loan applications table](documentation/screenshots/admin-loans.png) | ![Loan application review page](documentation/screenshots/admin-loan-detail.png) |
-
-| Prospect applications | Announcements |
-| --- | --- |
-| ![Prospect applications table](documentation/screenshots/admin-prospects.png) | ![Announcements page](documentation/screenshots/announcements.png) |
-
-### Prospects and mobile
-
-| Membership application | Mobile dashboard |
-| --- | --- |
-| ![Membership application form](documentation/screenshots/prospect-form.png) | <img src="documentation/screenshots/dashboard-mobile.png" alt="Dashboard on a phone" width="240"> |
 
 ## Tech stack
 
@@ -143,7 +115,7 @@ backend/
 ├─ utils/           # PDF, email, S3 and formatting helpers
 └─ server.js        # Entry point
 documentation/
-├─ screenshots/     # Images used in this README
+├─ screenshots/     # Image used in this README
 └─ README.md        # Database setup notes
 frontend/
 └─ src/
